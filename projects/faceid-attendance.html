@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-title-vi="Chấm công FaceID | Phạm Ngọc Thọ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaceID Attendance | Pham Ngoc Tho</title>
+  <meta name="description" content="Case study: a CPU face verification service using ArcFace, YuNet, and ONNX Runtime with quality gates, duplicate protection, and lock-free matching.">
+  <meta name="author" content="Pham Ngoc Tho">
+  <meta name="theme-color" content="#f1f4f5">
+  <link rel="canonical" href="https://portfolio-phamtho.vercel.app/projects/faceid-attendance.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pham Ngoc Tho">
+  <meta property="og:title" content="FaceID Attendance | Pham Ngoc Tho">
+  <meta property="og:description" content="Case study: a CPU face verification service using ArcFace, YuNet, and ONNX Runtime with quality gates, duplicate protection, and lock-free matching.">
+  <meta property="og:url" content="https://portfolio-phamtho.vercel.app/projects/faceid-attendance.html">
+  <meta property="og:image" content="https://portfolio-phamtho.vercel.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230c2a35'/%3E%3Cpath fill='none' stroke='%23f5b83d' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' d='M7.5 10.5C10.5 10.5 12 12.5 12 15.5V26M12 16.5C12 12.8 14 10.5 16.8 10.5C19.8 10.5 21.5 12.8 21.5 16.5V25.5C21.5 29.8 19.5 32.3 15.5 32.3M21.5 24C21.5 21 23.6 18.8 26.5 18.8C29.5 18.8 31.8 21 31.8 24C31.8 27 29.5 29.2 26.5 29.2C23.6 29.2 21.5 27 21.5 24Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    // Runs before first paint: saved choice first, then browser language, English otherwise.
+    (() => {
+      let lang = null;
+      try { lang = localStorage.getItem('portfolio_lang'); } catch { /* storage blocked */ }
+      if (lang !== 'en' && lang !== 'vi') lang = navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="vi">Bỏ qua điều hướng</span></a>
+  <header class="site-header">
+    <nav class="container navigation" aria-label="Main" data-label-vi="Điều hướng chính">
+      <a class="brand" href="../index.html#home"><span lang="en">Pham Ngoc Tho</span><span lang="vi">Phạm Ngọc Thọ</span></a>
+      <div class="nav-menu" id="nav-menu">
+        <a href="../index.html#about"><span lang="en">About</span><span lang="vi">Giới thiệu</span></a>
+        <a href="../index.html#skills"><span lang="en">Expertise</span><span lang="vi">Chuyên môn</span></a>
+        <a href="../index.html#projects"><span lang="en">Projects</span><span lang="vi">Dự án</span></a>
+        <a href="../index.html#experience"><span lang="en">Experience</span><span lang="vi">Kinh nghiệm</span></a>
+        <a href="../index.html#education"><span lang="en">Education</span><span lang="vi">Học vấn</span></a>
+        <a href="../index.html#contact"><span lang="en">Contact</span><span lang="vi">Liên hệ</span></a>
+      </div>
+      <div class="nav-right">
+        <button class="lang-toggle" type="button" lang="vi-VN">Tiếng Việt</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+
+    <section class="case-head">
+      <div class="container">
+        <p><a href="../index.html#projects"><span lang="en">All projects</span><span lang="vi">Tất cả dự án</span></a></p>
+        <h1><span lang="en">FaceID Attendance</span><span lang="vi">Chấm công FaceID</span></h1>
+        <p lang="en" class="lede">A face enrollment and verification service for attendance, built to run on a CPU and to be called by an existing HR system.</p>
+<p lang="vi" class="lede">Dịch vụ đăng ký và xác thực khuôn mặt để chấm công, chạy trên CPU và được gọi từ hệ thống nhân sự có sẵn.</p>
+        <dl class="facts"><div><dt><span lang="en">My role</span><span lang="vi">Vai trò của tôi</span></dt><dd><span lang="en">Sole contributor to the public repository: the AI service, API, and test pages.</span><span lang="vi">Người đóng góp duy nhất của repo công khai: dịch vụ AI, API và trang kiểm thử.</span></dd></div><div><dt><span lang="en">Stack</span><span lang="vi">Công nghệ</span></dt><dd>Python, FastAPI, ONNX Runtime, ArcFace INT8, YuNet, MiniFASNet, OpenCV, NumPy, SQLAlchemy</dd></div><div><dt><span lang="en">Source</span><span lang="vi">Mã nguồn</span></dt><dd><a href="https://github.com/phamtho034ls/FaceId" target="_blank" rel="noopener noreferrer"><span lang="en">Public on GitHub</span><span lang="vi">Công khai trên GitHub</span></a></dd></div></dl>
+      </div>
+    </section>
+    <section class="case-body section tint">
+      <div class="container">
+        <figure class="diagram">
+  <div class="scroll" tabindex="0" role="group" aria-label="Architecture diagram, scrolls sideways on small screens" data-label-vi="Sơ đồ kiến trúc, cuộn ngang trên màn hình nhỏ"><svg viewBox="0 0 674 452" role="img" aria-label="FaceID service architecture: an attendance client sends a selfie to FastAPI, YuNet detects the face, a quality gate checks size, centering, and sharpness, ArcFace produces a 512-dimension embedding, optional liveness runs, and the vector is matched one to one against an in-memory snapshot. Enrollment video is split into pose buckets and a duplicate gate compares it with everyone before it is stored." data-label-vi="Kiến trúc dịch vụ FaceID: ứng dụng chấm công gửi ảnh tới FastAPI, YuNet phát hiện khuôn mặt, cổng chất lượng kiểm tra kích thước, vị trí và độ nét, ArcFace tạo embedding 512 chiều, liveness tùy chọn, rồi so khớp 1:1 với bản chụp vector trong RAM. Video đăng ký được chia theo góc mặt và qua cổng chống trùng trước khi lưu."><path class="e" d="M150 52L184 52"/><path class="ah" d="M184 52l-8 -4.5v9z"/><path class="e" d="M320 52L354 52"/><path class="ah" d="M354 52l-8 -4.5v9z"/><path class="e" d="M490 52L524 52"/><path class="ah" d="M524 52l-8 -4.5v9z"/><path class="e" d="M592 82L592 136"/><path class="ah" d="M592 136l-4.5 -8h9z"/><path class="e" d="M524 166L490 166"/><path class="ah" d="M490 166l8 -4.5v9z"/><path class="e" d="M354 166L320 166"/><path class="ah" d="M320 166l8 -4.5v9z"/><path class="e" d="M184 166L150 166"/><path class="ah" d="M150 166l8 -4.5v9z"/><path class="e" d="M82 136L82 82"/><path class="ah" d="M82 82l-4.5 8h9z"/><path class="e" d="M252 260L252 196"/><path class="ah" d="M252 196l-4.5 8h9z"/><path class="e" d="M150 404L184 404"/><path class="ah" d="M184 404l-8 -4.5v9z"/><path class="e" d="M320 404L354 404"/><path class="ah" d="M354 404l-8 -4.5v9z"/><path class="e" d="M490 404L524 404"/><path class="ah" d="M524 404l-8 -4.5v9z"/><path class="e" d="M592 374L592 282L320 282"/><path class="ah" d="M320 282l8 -4.5v9z"/><path class="e" d="M320 304L422 304L422 374"/><path class="ah" d="M422 374l-4.5 -8h9z"/><rect class="x" x="14" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="50">Attendance app</text><text lang="vi" class="t" x="26" y="50">App chấm công</text><text lang="en" class="s" x="26" y="68">external client</text><text lang="vi" class="s" x="26" y="68">hệ thống ngoài</text><rect class="n" x="184" y="22" width="136" height="60" rx="8"/><text class="t" x="196" y="50">FastAPI</text><text class="s" x="196" y="68">thread pool</text><rect class="n" x="354" y="22" width="136" height="60" rx="8"/><text class="t" x="366" y="50">YuNet</text><text lang="en" class="s" x="366" y="68">face, landmarks</text><text lang="vi" class="s" x="366" y="68">mặt, điểm mốc</text><rect class="g" x="524" y="22" width="136" height="60" rx="8"/><rect class="gt" x="642" y="17" width="10" height="10" transform="rotate(45 647 22)"/><text lang="en" class="t gt" x="536" y="50">Quality gate</text><text lang="vi" class="t gt" x="536" y="50">Cổng chất lượng</text><text lang="en" class="s" x="536" y="68">size, focus, center</text><text lang="vi" class="s" x="536" y="68">cỡ, độ nét, vị trí</text><rect class="n" x="524" y="136" width="136" height="60" rx="8"/><text class="t" x="536" y="164">ArcFace INT8</text><text lang="en" class="s" x="536" y="182">ONNX, 512-d</text><text lang="vi" class="s" x="536" y="182">ONNX, 512 chiều</text><rect class="x" x="354" y="136" width="136" height="60" rx="8"/><text class="t" x="366" y="164">MiniFASNet</text><text lang="en" class="s" x="366" y="182">optional liveness</text><text lang="vi" class="s" x="366" y="182">liveness tùy chọn</text><rect class="n" x="184" y="136" width="136" height="60" rx="8"/><text lang="en" class="t" x="196" y="164">1:1 match</text><text lang="vi" class="t" x="196" y="164">So khớp 1:1</text><text lang="en" class="s" x="196" y="182">cosine, mirrored</text><text lang="vi" class="s" x="196" y="182">cosine, ảnh lật</text><rect class="n" x="14" y="136" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="164">Result</text><text lang="vi" class="t" x="26" y="164">Kết quả</text><text lang="en" class="s" x="26" y="182">match, reason</text><text lang="vi" class="s" x="26" y="182">độ khớp, lý do</text><rect class="st" x="184" y="260" width="136" height="60" rx="4"/><path class="e" d="M184 269h136" opacity=".5"/><text lang="en" class="t" x="196" y="291">RAM snapshot</text><text lang="vi" class="t" x="196" y="291">Bản chụp RAM</text><text lang="en" class="s" x="196" y="309">NumPy matrices</text><text lang="vi" class="s" x="196" y="309">ma trận NumPy</text><rect class="x" x="14" y="374" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="402">15 s video</text><text lang="vi" class="t" x="26" y="402">Video 15 giây</text><text lang="en" class="s" x="26" y="420">enrollment</text><text lang="vi" class="s" x="26" y="420">đăng ký</text><rect class="n" x="184" y="374" width="136" height="60" rx="8"/><text lang="en" class="t" x="196" y="402">Pose buckets</text><text lang="vi" class="t" x="196" y="402">Nhóm góc mặt</text><text lang="en" class="s" x="196" y="420">five head poses</text><text lang="vi" class="s" x="196" y="420">năm góc mặt</text><rect class="g" x="354" y="374" width="136" height="60" rx="8"/><rect class="gt" x="472" y="369" width="10" height="10" transform="rotate(45 477 374)"/><text lang="en" class="t gt" x="366" y="402">Duplicate gate</text><text lang="vi" class="t gt" x="366" y="402">Chặn trùng lặp</text><text lang="en" class="s" x="366" y="420">one to everyone</text><text lang="vi" class="s" x="366" y="420">so với tất cả</text><rect class="st" x="524" y="374" width="136" height="60" rx="4"/><path class="e" d="M524 383h136" opacity=".5"/><text lang="en" class="t" x="536" y="405">SQL table</text><text lang="vi" class="t" x="536" y="405">Bảng SQL</text><text class="s" x="536" y="423">face_embeddings</text></svg></div>
+  <figcaption><span lang="en">Top: check-in. Bottom: enrollment. Dashed boxes are external or optional.</span><span lang="vi">Trên: chấm công. Dưới: đăng ký. Ô nét đứt là thành phần ngoài hoặc tùy chọn.</span></figcaption>
+</figure>
+        <section class="case-block"><h2><span lang="en">Problem</span><span lang="vi">Bài toán</span></h2><div><div class="prose"><p lang="en">Attendance often happens in a rush, on phones, and in poor light. The service must answer quickly without a GPU, reject poor photos with a useful reason, and prevent one person from registering twice.</p>
+<p lang="vi">Việc chấm công thường diễn ra vội vàng, bằng điện thoại và trong điều kiện thiếu sáng. Dịch vụ phải phản hồi nhanh mà không cần GPU, từ chối ảnh kém kèm lý do rõ ràng và không cho một người đăng ký hai lần.</p></div></div></section>
+<section class="case-block"><h2><span lang="en">Solution</span><span lang="vi">Giải pháp</span></h2><div><div class="prose"><p lang="en">A small service with five endpoints that owns a single table of face vectors. The surrounding attendance product, which has a .NET 8 backend and a React frontend, keeps its own users and records. It is not part of the public repository.</p>
+<p lang="vi">Một dịch vụ nhỏ gồm năm endpoint, chỉ quản lý một bảng vector khuôn mặt. Sản phẩm chấm công sử dụng dịch vụ này có backend .NET 8 và frontend React, quản lý dữ liệu người dùng riêng và không nằm trong repo công khai.</p></div></div></section>
+<section class="case-block"><h2><span lang="en">Check-in path</span><span lang="vi">Luồng chấm công</span></h2><div><ol class="steps">
+  <li><span><b><span lang="en">Detect</span><span lang="vi">Phát hiện</span></b>. <span lang="en">YuNet locates the face and five landmarks.</span><span lang="vi">YuNet xác định khuôn mặt và năm điểm mốc.</span></span></li>
+  <li class="gate"><span><b><span lang="en">Quality gate</span><span lang="vi">Cổng chất lượng</span></b>. <span lang="en">Rejects faces that are too small, too close, off-center, or blurred, and explains why.</span><span lang="vi">Từ chối khuôn mặt quá nhỏ, quá gần, lệch tâm hoặc mờ và nêu rõ lý do.</span></span></li>
+  <li><span><b><span lang="en">Embed twice</span><span lang="vi">Tạo embedding hai lần</span></b>. <span lang="en">ArcFace runs on the photo and its mirror image, because front cameras flip selfies.</span><span lang="vi">ArcFace chạy trên ảnh gốc và ảnh lật, vì camera trước thường lật ảnh.</span></span></li>
+  <li><span><b><span lang="en">Liveness</span><span lang="vi">Kiểm tra liveness</span></b>. <span lang="en">MiniFASNet can detect spoofing attempts. It is optional and off by default.</span><span lang="vi">MiniFASNet có thể phát hiện giả mạo. Bước này là tùy chọn và mặc định tắt.</span></span></li>
+  <li class="gate"><span><b><span lang="en">Match</span><span lang="vi">So khớp</span></b>. <span lang="en">Compares the face with that employee's vectors using cosine similarity, with a default threshold of 0.75.</span><span lang="vi">So sánh khuôn mặt với các vector của nhân viên đó bằng độ tương đồng cosine, ngưỡng mặc định là 0,75.</span></span></li>
+</ol></div></section>
+<section class="case-block"><h2><span lang="en">Enrollment path</span><span lang="vi">Luồng đăng ký</span></h2><div><ol class="steps">
+  <li><span><b><span lang="en">Sample the video</span><span lang="vi">Lấy mẫu video</span></b>. <span lang="en">Takes about six frames per second from a 15-second clip, filtered by the same quality rules.</span><span lang="vi">Lấy khoảng sáu khung hình mỗi giây từ video 15 giây, lọc theo cùng tiêu chí chất lượng.</span></span></li>
+  <li><span><b><span lang="en">Sort by head pose</span><span lang="vi">Phân theo góc mặt</span></b>. <span lang="en">Yaw and pitch ratios from the landmarks place each frame in one of five poses. The sharpest frames are kept.</span><span lang="vi">Tỷ lệ yaw và pitch tính từ các điểm mốc giúp xếp mỗi khung hình vào một trong năm góc. Các khung nét nhất được giữ lại.</span></span></li>
+  <li class="gate"><span><b><span lang="en">Duplicate gate</span><span lang="vi">Cổng chặn trùng lặp</span></b>. <span lang="en">New vectors are compared with those of everyone enrolled. A similarity of 0.72 or above returns a conflict error.</span><span lang="vi">Vector mới được so sánh với tất cả người đã đăng ký. Độ tương đồng từ 0,72 trở lên sẽ trả về lỗi xung đột.</span></span></li>
+  <li><span><b><span lang="en">Save and swap</span><span lang="vi">Lưu và thay bản chụp</span></b>. <span lang="en">Vectors are written to SQL, then the in-memory snapshot is replaced.</span><span lang="vi">Vector được ghi vào SQL, sau đó bản chụp trong bộ nhớ được thay thế.</span></span></li>
+</ol></div></section>
+<section class="case-block"><h2><span lang="en">What I built</span><span lang="vi">Những gì tôi xây dựng</span></h2><div><ul class="bullets">
+  <li><span lang="en">The detection, alignment, embedding, and matching services on ONNX Runtime and OpenCV.</span><span lang="vi">Các dịch vụ phát hiện, căn chỉnh, embedding và so khớp trên ONNX Runtime và OpenCV.</span></li>
+  <li><span lang="en">Video enrollment with pose estimation and duplicate protection.</span><span lang="vi">Đăng ký bằng video, có ước lượng góc mặt và chống trùng lặp.</span></li>
+  <li><span lang="en">The REST API, browser test pages with a live face guide, and scripts for INT8 quantization and benchmarking.</span><span lang="vi">REST API, trang kiểm thử trên trình duyệt có khung căn mặt và các script lượng tử hóa INT8, benchmark.</span></li>
+</ul></div></section>
+<section class="case-block"><h2><span lang="en">Engineering challenges</span><span lang="vi">Thách thức kỹ thuật</span></h2><div><dl class="pairs">
+  <div><dt><span lang="en">CPU-bound inference in an async server</span><span lang="vi">Suy luận nặng CPU trong server bất đồng bộ</span></dt><dd><span lang="en">Inference runs in a thread pool, and each worker thread keeps its own YuNet instance because the OpenCV detector is not safe to share.</span><span lang="vi">Suy luận chạy trong thread pool, mỗi luồng giữ một đối tượng YuNet riêng vì bộ phát hiện của OpenCV không an toàn khi dùng chung.</span></dd></div>
+  <div><dt><span lang="en">Reading while someone enrolls</span><span lang="vi">Đọc dữ liệu khi đang có người đăng ký</span></dt><dd><span lang="en">Reads use an immutable snapshot, while writes replace the whole reference under a lock, so matching never waits.</span><span lang="vi">Thao tác đọc dùng bản chụp bất biến, còn thao tác ghi thay toàn bộ tham chiếu trong khóa, nên việc so khớp không phải chờ.</span></dd></div>
+  <div><dt><span lang="en">Two enrollments at the same moment</span><span lang="vi">Hai lượt đăng ký cùng lúc</span></dt><dd><span lang="en">A lock covers the duplicate check and the write together, so the same face cannot be registered twice.</span><span lang="vi">Một khóa bao trùm cả bước kiểm tra trùng lặp và bước ghi, nên cùng một khuôn mặt không thể được đăng ký hai lần.</span></dd></div>
+</dl></div></section>
+<section class="case-block"><h2><span lang="en">Key decisions</span><span lang="vi">Quyết định chính</span></h2><div><dl class="pairs">
+  <div><dt><span lang="en">From FAISS to NumPy snapshots</span><span lang="vi">Từ FAISS sang bản chụp NumPy</span></dt><dd><span lang="en">An earlier version searched a FAISS index. One-to-one checks involve only one employee's vectors, so an in-memory matrix product is simpler. FAISS remains in the older real-time path.</span><span lang="vi">Phiên bản trước tìm kiếm trên FAISS. Xác thực 1:1 chỉ cần vector của một nhân viên nên nhân ma trận trong bộ nhớ đơn giản hơn. FAISS vẫn được giữ cho luồng thời gian thực cũ.</span></dd></div>
+  <div><dt><span lang="en">Manage only one table</span><span lang="vi">Chỉ quản lý một bảng</span></dt><dd><span lang="en">The service is easy to add to an existing HR database. The trade-off is that names and departments are stored elsewhere.</span><span lang="vi">Dịch vụ dễ gắn vào cơ sở dữ liệu nhân sự có sẵn. Đổi lại, tên và phòng ban nằm ở hệ thống khác.</span></dd></div>
+</dl></div></section>
+<section class="case-block"><h2><span lang="en">Testing and limits</span><span lang="vi">Kiểm thử và giới hạn</span></h2><div><ul class="bullets">
+  <li><span lang="en">The repository has API tests and scripts for concurrency, CPU benchmarking, and duplicate enrollment.</span><span lang="vi">Repo có kiểm thử API và các script kiểm tra tải đồng thời, benchmark CPU và đăng ký trùng.</span></li>
+  <li><span lang="en">Liveness is passive and off by default, so it should be enabled and tuned before unattended use.</span><span lang="vi">Liveness hiện ở dạng thụ động và mặc định tắt, cần được bật và hiệu chỉnh trước khi vận hành không có người giám sát.</span></li>
+</ul></div></section>
+        <nav class="case-block" aria-label="Next project" data-label-vi="Dự án tiếp theo"><h2><span lang="en">Next project</span><span lang="vi">Dự án tiếp theo</span></h2><p><a href="people-counting.html"><span lang="en">People Counting</span><span lang="vi">Đếm người</span></a></p></nav>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container"><p>© 2026 <span lang="en">Pham Ngoc Tho</span><span lang="vi">Phạm Ngọc Thọ</span></p><p><span lang="en">Fullstack AI Engineer, Ninh Binh, Viet Nam</span><span lang="vi">Fullstack AI Engineer, Ninh Bình, Việt Nam</span></p></div></footer>
+</body>
+</html>

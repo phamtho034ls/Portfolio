@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-title-vi="Government AI Copilot | Phạm Ngọc Thọ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Government AI Copilot | Pham Ngoc Tho</title>
+  <meta name="description" content="Case study: a Vietnamese legal RAG system with clause-level hybrid retrieval, reranking, completeness checks, and citation validation.">
+  <meta name="author" content="Pham Ngoc Tho">
+  <meta name="theme-color" content="#f1f4f5">
+  <link rel="canonical" href="https://portfolio-phamtho.vercel.app/projects/government-ai-copilot.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pham Ngoc Tho">
+  <meta property="og:title" content="Government AI Copilot | Pham Ngoc Tho">
+  <meta property="og:description" content="Case study: a Vietnamese legal RAG system with clause-level hybrid retrieval, reranking, completeness checks, and citation validation.">
+  <meta property="og:url" content="https://portfolio-phamtho.vercel.app/projects/government-ai-copilot.html">
+  <meta property="og:image" content="https://portfolio-phamtho.vercel.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230c2a35'/%3E%3Cpath fill='none' stroke='%23f5b83d' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' d='M7.5 10.5C10.5 10.5 12 12.5 12 15.5V26M12 16.5C12 12.8 14 10.5 16.8 10.5C19.8 10.5 21.5 12.8 21.5 16.5V25.5C21.5 29.8 19.5 32.3 15.5 32.3M21.5 24C21.5 21 23.6 18.8 26.5 18.8C29.5 18.8 31.8 21 31.8 24C31.8 27 29.5 29.2 26.5 29.2C23.6 29.2 21.5 27 21.5 24Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    // Runs before first paint: saved choice first, then browser language, English otherwise.
+    (() => {
+      let lang = null;
+      try { lang = localStorage.getItem('portfolio_lang'); } catch { /* storage blocked */ }
+      if (lang !== 'en' && lang !== 'vi') lang = navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="vi">Bỏ qua điều hướng</span></a>
+  <header class="site-header">
+    <nav class="container navigation" aria-label="Main" data-label-vi="Điều hướng chính">
+      <a class="brand" href="../index.html#home"><span lang="en">Pham Ngoc Tho</span><span lang="vi">Phạm Ngọc Thọ</span></a>
+      <div class="nav-menu" id="nav-menu">
+        <a href="../index.html#about"><span lang="en">About</span><span lang="vi">Giới thiệu</span></a>
+        <a href="../index.html#skills"><span lang="en">Expertise</span><span lang="vi">Chuyên môn</span></a>
+        <a href="../index.html#projects"><span lang="en">Projects</span><span lang="vi">Dự án</span></a>
+        <a href="../index.html#experience"><span lang="en">Experience</span><span lang="vi">Kinh nghiệm</span></a>
+        <a href="../index.html#education"><span lang="en">Education</span><span lang="vi">Học vấn</span></a>
+        <a href="../index.html#contact"><span lang="en">Contact</span><span lang="vi">Liên hệ</span></a>
+      </div>
+      <div class="nav-right">
+        <button class="lang-toggle" type="button" lang="vi-VN">Tiếng Việt</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+
+    <section class="case-head">
+      <div class="container">
+        <p><a href="../index.html#projects"><span lang="en">All projects</span><span lang="vi">Tất cả dự án</span></a></p>
+        <h1><span lang="en">Government AI Copilot</span><span lang="vi">Government AI Copilot</span></h1>
+        <p lang="en" class="lede">A retrieval-augmented assistant that helps commune officials search and explain Vietnamese legal documents, with every answer tied to its articles and clauses.</p>
+<p lang="vi" class="lede">Trợ lý RAG giúp cán bộ cấp xã tra cứu, giải thích văn bản pháp luật Việt Nam, mỗi câu trả lời gắn với Điều, Khoản cụ thể.</p>
+        <dl class="facts"><div><dt><span lang="en">My role</span><span lang="vi">Vai trò của tôi</span></dt><dd><span lang="en">Sole contributor to the public repository: backend, retrieval, ingestion, and interface.</span><span lang="vi">Người đóng góp duy nhất của repo công khai: backend, truy xuất, nạp dữ liệu và giao diện.</span></dd></div><div><dt><span lang="en">Stack</span><span lang="vi">Công nghệ</span></dt><dd>Python, FastAPI, SQLAlchemy (async), PostgreSQL 16, Qdrant, Redis, Sentence Transformers, PhoBERT, OpenAI API, React, Vite, Tailwind</dd></div><div><dt><span lang="en">Source</span><span lang="vi">Mã nguồn</span></dt><dd><a href="https://github.com/phamtho034ls/RAGCHATBOTV2" target="_blank" rel="noopener noreferrer"><span lang="en">Public on GitHub</span><span lang="vi">Công khai trên GitHub</span></a></dd></div></dl>
+      </div>
+    </section>
+    <section class="case-body section tint">
+      <div class="container">
+        <figure class="diagram">
+  <div class="scroll" tabindex="0" role="group" aria-label="Architecture diagram, scrolls sideways on small screens" data-label-vi="Sơ đồ kiến trúc, cuộn ngang trên màn hình nhỏ"><svg viewBox="0 0 674 452" role="img" aria-label="Government AI Copilot architecture: a question passes through FastAPI, query understanding, and a scope gate, then hybrid retrieval over Qdrant and PostgreSQL, rank fusion and reranking, the language model, and a grounding gate before the cited answer returns to the React chat. Uploaded documents are parsed into articles and clauses, embedded, and written to PostgreSQL and Qdrant." data-label-vi="Kiến trúc Government AI Copilot: câu hỏi đi qua FastAPI, bước hiểu câu hỏi và cổng phạm vi, rồi truy xuất lai trên Qdrant và PostgreSQL, hợp nhất và xếp hạng lại, mô hình ngôn ngữ, và cổng kiểm chứng trước khi câu trả lời có trích dẫn được trả về giao diện React. Văn bản tải lên được tách theo Điều, Khoản, tạo embedding và ghi vào PostgreSQL, Qdrant."><path class="e" d="M150 52L184 52"/><path class="ah" d="M184 52l-8 -4.5v9z"/><path class="e" d="M320 52L354 52"/><path class="ah" d="M354 52l-8 -4.5v9z"/><path class="e" d="M490 52L524 52"/><path class="ah" d="M524 52l-8 -4.5v9z"/><path class="e" d="M592 82L592 136"/><path class="ah" d="M592 136l-4.5 -8h9z"/><path class="e" d="M524 166L490 166"/><path class="ah" d="M490 166l8 -4.5v9z"/><path class="e" d="M354 166L320 166"/><path class="ah" d="M320 166l8 -4.5v9z"/><path class="e" d="M184 166L150 166"/><path class="ah" d="M150 166l8 -4.5v9z"/><path class="e" d="M82 136L82 82"/><path class="ah" d="M82 82l-4.5 8h9z"/><path class="e" d="M82 196L82 260"/><path class="ah" d="M82 260l-4.5 -8h9z"/><path class="e" d="M592 196L592 260"/><path class="ah" d="M592 260l-4.5 -8h9z"/><path class="e" d="M548 196L548 228L422 228L422 260"/><path class="ah" d="M422 260l-4.5 -8h9z"/><path class="e" d="M150 404L184 404"/><path class="ah" d="M184 404l-8 -4.5v9z"/><path class="e" d="M320 404L354 404"/><path class="ah" d="M354 404l-8 -4.5v9z"/><path class="e" d="M422 374L422 320"/><path class="ah" d="M422 320l-4.5 8h9z"/><path class="e" d="M490 404L592 404L592 320"/><path class="ah" d="M592 320l-4.5 8h9z"/><rect class="n" x="14" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="50">React chat</text><text lang="vi" class="t" x="26" y="50">Chat React</text><text lang="en" class="s" x="26" y="68">question, sources</text><text lang="vi" class="s" x="26" y="68">câu hỏi, nguồn</text><rect class="n" x="184" y="22" width="136" height="60" rx="8"/><text class="t" x="196" y="50">FastAPI</text><text class="s" x="196" y="68">/api/chat/stream</text><rect class="n" x="354" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="50">Query analysis</text><text lang="vi" class="t" x="366" y="50">Hiểu câu hỏi</text><text lang="en" class="s" x="366" y="68">intent, domain</text><text lang="vi" class="s" x="366" y="68">ý định, lĩnh vực</text><rect class="g" x="524" y="22" width="136" height="60" rx="8"/><rect class="gt" x="642" y="17" width="10" height="10" transform="rotate(45 647 22)"/><text lang="en" class="t gt" x="536" y="50">Scope gate</text><text lang="vi" class="t gt" x="536" y="50">Cổng phạm vi</text><text lang="en" class="s" x="536" y="68">in scope?</text><text lang="vi" class="s" x="536" y="68">đúng phạm vi?</text><rect class="n" x="524" y="136" width="136" height="60" rx="8"/><text lang="en" class="t" x="536" y="164">Hybrid retrieval</text><text lang="vi" class="t" x="536" y="164">Truy xuất lai</text><text class="s" x="536" y="182">vector + full-text</text><rect class="n" x="354" y="136" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="164">Fuse, rerank</text><text lang="vi" class="t" x="366" y="164">Gộp, xếp hạng</text><text class="s" x="366" y="182">RRF, BGE v2-m3</text><rect class="n" x="184" y="136" width="136" height="60" rx="8"/><text lang="en" class="t" x="196" y="164">LLM answer</text><text lang="vi" class="t" x="196" y="164">LLM trả lời</text><text class="s" x="196" y="182">OpenAI API</text><rect class="g" x="14" y="136" width="136" height="60" rx="8"/><rect class="gt" x="132" y="131" width="10" height="10" transform="rotate(45 137 136)"/><text lang="en" class="t gt" x="26" y="164">Grounding gate</text><text lang="vi" class="t gt" x="26" y="164">Cổng căn cứ</text><text lang="en" class="s" x="26" y="182">complete, cited</text><text lang="vi" class="s" x="26" y="182">đầy đủ, có nguồn</text><rect class="st" x="14" y="260" width="136" height="60" rx="4"/><path class="e" d="M14 269h136" opacity=".5"/><text class="t" x="26" y="291">Redis</text><text lang="en" class="s" x="26" y="309">answer cache</text><text lang="vi" class="s" x="26" y="309">cache câu trả lời</text><rect class="st" x="354" y="260" width="136" height="60" rx="4"/><path class="e" d="M354 269h136" opacity=".5"/><text class="t" x="366" y="291">PostgreSQL 16</text><text lang="en" class="s" x="366" y="309">articles, clauses</text><text lang="vi" class="s" x="366" y="309">điều, khoản</text><rect class="st" x="524" y="260" width="136" height="60" rx="4"/><path class="e" d="M524 269h136" opacity=".5"/><text class="t" x="536" y="291">Qdrant</text><text lang="en" class="s" x="536" y="309">768-d vectors</text><text lang="vi" class="s" x="536" y="309">vector 768 chiều</text><rect class="x" x="14" y="374" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="409">DOCX upload</text><text lang="vi" class="t" x="26" y="409">Tải lên DOCX</text><rect class="n" x="184" y="374" width="136" height="60" rx="8"/><text lang="en" class="t" x="196" y="402">Legal parser</text><text lang="vi" class="t" x="196" y="402">Tách văn bản</text><text lang="en" class="s" x="196" y="420">articles, clauses</text><text lang="vi" class="s" x="196" y="420">điều, khoản</text><rect class="n" x="354" y="374" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="402">Embed clauses</text><text lang="vi" class="t" x="366" y="402">Nhúng Khoản</text><text lang="en" class="s" x="366" y="420">Vietnamese SBERT</text><text lang="vi" class="s" x="366" y="420">SBERT tiếng Việt</text></svg></div>
+  <figcaption><span lang="en">Component view taken from the repository. Amber marks the steps that can reject or redo a result.</span><span lang="vi">Sơ đồ thành phần theo mã nguồn. Màu hổ phách đánh dấu các bước có thể từ chối hoặc làm lại kết quả.</span></figcaption>
+</figure>
+        <section class="case-block"><h2><span lang="en">Problem</span><span lang="vi">Bài toán</span></h2><div><div class="prose"><p lang="en">Vietnamese legal text is divided into chapters, articles, and clauses, and it is frequently amended. Officials ask in everyday language, but they need the exact provision to act on.</p>
+<p lang="vi">Văn bản pháp luật Việt Nam được chia thành chương, điều, khoản và thường xuyên được sửa đổi. Cán bộ hỏi bằng ngôn ngữ đời thường nhưng cần đúng điều khoản để thực hiện.</p><p lang="en">Vector search alone misses document numbers and diacritics, and a plain chatbot may invent a decree that sounds right.</p>
+<p lang="vi">Nếu chỉ tìm kiếm vector, hệ thống sẽ bỏ sót số hiệu và dấu tiếng Việt; chatbot thông thường có thể bịa ra một nghị định nghe rất hợp lý.</p></div></div></section>
+<section class="case-block"><h2><span lang="en">Solution</span><span lang="vi">Giải pháp</span></h2><div><div class="prose"><p lang="en">Store legal text in its original structure, search it in two ways at once, and treat the model's answer as a draft that must pass checks.</p>
+<p lang="vi">Lưu văn bản pháp luật đúng theo cấu trúc gốc, tìm kiếm đồng thời theo hai cách và coi câu trả lời của mô hình là bản nháp phải qua kiểm tra.</p></div></div></section>
+<section class="case-block"><h2><span lang="en">Request path</span><span lang="vi">Luồng xử lý</span></h2><div><ol class="steps">
+  <li><span><b><span lang="en">Analyze the question</span><span lang="vi">Phân tích câu hỏi</span></b>. <span lang="en">Detects the intent, legal domain, and cited document numbers. Signals come from a fine-tuned PhoBERT classifier when enabled, prototype sentences, and YAML rules.</span><span lang="vi">Xác định ý định, lĩnh vực và số hiệu được nêu. Tín hiệu đến từ PhoBERT đã tinh chỉnh (khi được bật), câu mẫu và quy tắc YAML.</span></span></li>
+  <li class="gate"><span><b><span lang="en">Scope gate</span><span lang="vi">Cổng phạm vi</span></b>. <span lang="en">Out-of-scope questions stop here with a fixed message.</span><span lang="vi">Câu hỏi ngoài phạm vi dừng tại đây với thông báo cố định.</span></span></li>
+  <li><span><b><span lang="en">Cache, rewrite, choose a strategy</span><span lang="vi">Cache, viết lại, chọn chiến lược</span></b>. <span lang="en">The Redis cache is keyed on the original question. On a cache miss, the query is rewritten and scored for lookup, semantic, or multi-query search.</span><span lang="vi">Cache Redis dùng câu hỏi gốc làm khóa. Nếu chưa có trong cache, câu hỏi được viết lại và chấm điểm để chọn tra cứu trực tiếp, tìm theo ngữ nghĩa hoặc đa truy vấn.</span></span></li>
+  <li><span><b><span lang="en">Hybrid retrieval</span><span lang="vi">Truy xuất lai</span></b>. <span lang="en">Runs Qdrant vector search alongside PostgreSQL full-text search with unaccent. Explicitly cited articles are read directly from the database.</span><span lang="vi">Chạy song song tìm kiếm vector trên Qdrant và full-text trên PostgreSQL có unaccent. Điều luật được nêu rõ sẽ được đọc trực tiếp từ cơ sở dữ liệu.</span></span></li>
+  <li><span><b><span lang="en">Fuse and rerank</span><span lang="vi">Hợp nhất, xếp hạng lại</span></b>. <span lang="en">Applies RRF with k = 60, then BGE reranker v2-m3, with a smaller cross-encoder as a fallback. Passages from the wrong domain are scored lower.</span><span lang="vi">Áp dụng RRF với k = 60, rồi BGE reranker v2-m3, dự phòng bằng một cross-encoder nhỏ hơn. Đoạn lệch lĩnh vực bị trừ điểm.</span></span></li>
+  <li><span><b><span lang="en">Generate the answer</span><span lang="vi">Sinh câu trả lời</span></b>. <span lang="en">Passages are grouped by article before the model sees them.</span><span lang="vi">Các đoạn được gom theo Điều trước khi đưa vào mô hình.</span></span></li>
+  <li class="gate"><span><b><span lang="en">Completeness gate</span><span lang="vi">Cổng kiểm tra đầy đủ</span></b>. <span lang="en">Clause counts are compared with the source article. Missing clauses trigger a full-article fetch and a new answer.</span><span lang="vi">So sánh số Khoản với điều luật gốc. Nếu thiếu, hệ thống lấy toàn bộ Điều và sinh lại câu trả lời.</span></span></li>
+  <li class="gate"><span><b><span lang="en">Grounding gate</span><span lang="vi">Cổng kiểm chứng căn cứ</span></b>. <span lang="en">Lines citing unknown document numbers are removed, then an LLM check returns a JSON verdict. Failure leads to a stricter retry or a fallback.</span><span lang="vi">Xóa các dòng trích dẫn số hiệu không có trong ngữ cảnh, sau đó LLM kiểm tra và trả về kết quả dạng JSON. Nếu không đạt, hệ thống thử lại với yêu cầu chặt hơn hoặc dùng câu trả lời dự phòng.</span></span></li>
+</ol></div></section>
+<section class="case-block"><h2><span lang="en">What I built</span><span lang="vi">Những gì tôi xây dựng</span></h2><div><ul class="bullets">
+  <li><span lang="en">A nine-stage ingestion pipeline from DOCX to relational tables and vectors that preserves chapter, article, and clause links.</span><span lang="vi">Pipeline nạp dữ liệu chín bước từ DOCX tới bảng quan hệ và vector, giữ nguyên liên kết chương, điều, khoản.</span></li>
+  <li><span lang="en">The hybrid retriever, article lookup, and a document-number resolver that tolerates missing diacritics and different separators.</span><span lang="vi">Bộ truy xuất lai, chức năng tra cứu Điều và bộ khớp số hiệu chấp nhận thiếu dấu hoặc khác ký tự phân cách.</span></li>
+  <li><span lang="en">An agent layer that detects intent and routes requests to drafting, extraction, summarization, comparison, or RAG.</span><span lang="vi">Lớp agent nhận diện ý định và định tuyến tới soạn thảo, trích xuất, tóm tắt, so sánh hoặc RAG.</span></li>
+  <li><span lang="en">Answer validation, citation enforcement, conversation storage, and a React interface with a sources panel.</span><span lang="vi">Kiểm chứng câu trả lời, bắt buộc trích dẫn, lưu hội thoại và giao diện React có bảng hiển thị nguồn.</span></li>
+</ul></div></section>
+<section class="case-block"><h2><span lang="en">Engineering challenges</span><span lang="vi">Thách thức kỹ thuật</span></h2><div><dl class="pairs">
+  <div><dt><span lang="en">Amended laws</span><span lang="vi">Văn bản sửa đổi, bổ sung</span></dt><dd><span lang="en">One amending law can affect dozens of articles. When a result looks like an amendment, retrieval expands to the document's other articles under a shared quota.</span><span lang="vi">Một văn bản sửa đổi có thể ảnh hưởng đến hàng chục điều. Khi kết quả có dấu hiệu là văn bản sửa đổi, hệ thống lấy thêm các Điều khác của văn bản đó theo hạn mức chia đều.</span></dd></div>
+  <div><dt><span lang="en">Inconsistent document numbers</span><span lang="vi">Số hiệu không thống nhất</span></dt><dd><span lang="en">Officials may type 45/2024/QH15 or 45_2024, or drop the diacritics in NĐ-CP. The resolver tries exact, normalized, and prefix matches in order.</span><span lang="vi">Cán bộ có thể gõ 45/2024/QH15, 45_2024 hoặc bỏ dấu trong NĐ-CP. Bộ khớp lần lượt thử khớp chính xác, khớp chuẩn hóa và khớp tiền tố.</span></dd></div>
+  <div><dt><span lang="en">Search that fails halfway</span><span lang="vi">Tìm kiếm bị lỗi giữa chừng</span></dt><dd><span lang="en">Full-text search runs inside a database savepoint, so if it fails, the request falls back to pattern search without losing the transaction.</span><span lang="vi">Tìm kiếm full-text chạy trong một savepoint, nên khi lỗi, hệ thống vẫn chuyển sang tìm theo mẫu mà không mất transaction.</span></dd></div>
+</dl></div></section>
+<section class="case-block"><h2><span lang="en">Key decisions</span><span lang="vi">Quyết định chính</span></h2><div><dl class="pairs">
+  <div><dt><span lang="en">Chunk by clause instead of by length</span><span lang="vi">Chia đoạn theo Khoản, không theo độ dài</span></dt><dd><span lang="en">Citations stay exact. The trade-off is uneven chunk sizes, handled by regrouping chunks into articles before generation.</span><span lang="vi">Trích dẫn luôn chính xác. Đổi lại, các đoạn dài ngắn không đều và được gom lại theo Điều trước khi sinh câu trả lời.</span></dd></div>
+  <div><dt><span lang="en">Use PostgreSQL alongside Qdrant</span><span lang="vi">Dùng song song PostgreSQL và Qdrant</span></dt><dd><span lang="en">Exact lookups and full-text search come from one store, and semantic search from the other. The trade-off is keeping both stores in sync during ingestion.</span><span lang="vi">Tra cứu chính xác và tìm full-text ở một kho, tìm theo ngữ nghĩa ở kho còn lại. Đổi lại, phải đồng bộ hai kho khi nạp dữ liệu.</span></dd></div>
+  <div><dt><span lang="en">Rerank on CPU</span><span lang="vi">Rerank trên CPU</span></dt><dd><span lang="en">This leaves the GPU to the embedding model. The trade-off is extra latency per question.</span><span lang="vi">Nhường GPU cho mô hình embedding. Đổi lại, mỗi câu hỏi có thêm độ trễ.</span></dd></div>
+</dl></div></section>
+<section class="case-block"><h2><span lang="en">Evaluation</span><span lang="vi">Đánh giá</span></h2><div><div class="prose"><p lang="en">The repository includes evaluation scripts for intent, retrieval, and RAG. In one offline run on 100 sampled questions with the rule-based router, the relaxed intent match rate rose from 43% to 56% after fixing three patterns and normalizing label aliases. Per-class scores, including the weak ones, are in the README.</p>
+<p lang="vi">Repo có sẵn script đánh giá nhận diện ý định, truy xuất và RAG. Trong một lần chạy offline với 100 câu hỏi mẫu bằng bộ định tuyến dựa trên quy tắc, tỷ lệ khớp ý định (nới lỏng) tăng từ 43% lên 56% sau khi sửa ba mẫu và chuẩn hóa nhãn. Điểm của từng lớp, kể cả các lớp còn yếu, có trong README.</p></div></div></section>
+<section class="case-block"><h2><span lang="en">Known limits</span><span lang="vi">Giới hạn đã biết</span></h2><div><ul class="bullets">
+  <li><span lang="en">Streaming is simulated after the answer is complete. Tokens are not streamed directly from the model.</span><span lang="vi">Streaming được mô phỏng sau khi có câu trả lời hoàn chỉnh, chưa stream token trực tiếp từ mô hình.</span></li>
+  <li><span lang="en">Intent classes with few examples remain unreliable.</span><span lang="vi">Các lớp ý định có ít ví dụ vẫn chưa đáng tin cậy.</span></li>
+</ul></div></section>
+        <nav class="case-block" aria-label="Next project" data-label-vi="Dự án tiếp theo"><h2><span lang="en">Next project</span><span lang="vi">Dự án tiếp theo</span></h2><p><a href="ocr-v3.html"><span lang="en">Document OCR</span><span lang="vi">OCR tài liệu</span></a></p></nav>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container"><p>© 2026 <span lang="en">Pham Ngoc Tho</span><span lang="vi">Phạm Ngọc Thọ</span></p><p><span lang="en">Fullstack AI Engineer, Ninh Binh, Viet Nam</span><span lang="vi">Fullstack AI Engineer, Ninh Bình, Việt Nam</span></p></div></footer>
+</body>
+</html>

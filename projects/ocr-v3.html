@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-title-vi="OCR tài liệu | Phạm Ngọc Thọ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document OCR | Pham Ngoc Tho</title>
+  <meta name="description" content="Case study: a Vietnamese OCR and document intelligence system covering preprocessing, recognition, field parsing, validation, and export.">
+  <meta name="author" content="Pham Ngoc Tho">
+  <meta name="theme-color" content="#f1f4f5">
+  <link rel="canonical" href="https://portfolio-phamtho.vercel.app/projects/ocr-v3.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pham Ngoc Tho">
+  <meta property="og:title" content="Document OCR | Pham Ngoc Tho">
+  <meta property="og:description" content="Case study: a Vietnamese OCR and document intelligence system covering preprocessing, recognition, field parsing, validation, and export.">
+  <meta property="og:url" content="https://portfolio-phamtho.vercel.app/projects/ocr-v3.html">
+  <meta property="og:image" content="https://portfolio-phamtho.vercel.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230c2a35'/%3E%3Cpath fill='none' stroke='%23f5b83d' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' d='M7.5 10.5C10.5 10.5 12 12.5 12 15.5V26M12 16.5C12 12.8 14 10.5 16.8 10.5C19.8 10.5 21.5 12.8 21.5 16.5V25.5C21.5 29.8 19.5 32.3 15.5 32.3M21.5 24C21.5 21 23.6 18.8 26.5 18.8C29.5 18.8 31.8 21 31.8 24C31.8 27 29.5 29.2 26.5 29.2C23.6 29.2 21.5 27 21.5 24Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    // Runs before first paint: saved choice first, then browser language, English otherwise.
+    (() => {
+      let lang = null;
+      try { lang = localStorage.getItem('portfolio_lang'); } catch { /* storage blocked */ }
+      if (lang !== 'en' && lang !== 'vi') lang = navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="vi">Bỏ qua điều hướng</span></a>
+  <header class="site-header">
+    <nav class="container navigation" aria-label="Main" data-label-vi="Điều hướng chính">
+      <a class="brand" href="../index.html#home"><span lang="en">Pham Ngoc Tho</span><span lang="vi">Phạm Ngọc Thọ</span></a>
+      <div class="nav-menu" id="nav-menu">
+        <a href="../index.html#about"><span lang="en">About</span><span lang="vi">Giới thiệu</span></a>
+        <a href="../index.html#skills"><span lang="en">Expertise</span><span lang="vi">Chuyên môn</span></a>
+        <a href="../index.html#projects"><span lang="en">Projects</span><span lang="vi">Dự án</span></a>
+        <a href="../index.html#experience"><span lang="en">Experience</span><span lang="vi">Kinh nghiệm</span></a>
+        <a href="../index.html#education"><span lang="en">Education</span><span lang="vi">Học vấn</span></a>
+        <a href="../index.html#contact"><span lang="en">Contact</span><span lang="vi">Liên hệ</span></a>
+      </div>
+      <div class="nav-right">
+        <button class="lang-toggle" type="button" lang="vi-VN">Tiếng Việt</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+
+    <section class="case-head">
+      <div class="container">
+        <p><a href="../index.html#projects"><span lang="en">All projects</span><span lang="vi">Tất cả dự án</span></a></p>
+        <h1><span lang="en">Document OCR</span><span lang="vi">OCR tài liệu</span></h1>
+        <p lang="en" class="lede">A system that turns Vietnamese land records, ID cards, PDFs, and forms into validated, structured data.</p>
+<p lang="vi" class="lede">Hệ thống chuyển hồ sơ đất đai, giấy tờ tùy thân, PDF và biểu mẫu tiếng Việt thành dữ liệu có cấu trúc đã được kiểm tra.</p>
+        <dl class="facts"><div><dt><span lang="en">My role</span><span lang="vi">Vai trò của tôi</span></dt><dd><span lang="en">AI pipeline, backend, and interface.</span><span lang="vi">Pipeline AI, backend và giao diện.</span></dd></div><div><dt><span lang="en">Stack</span><span lang="vi">Công nghệ</span></dt><dd>Python, FastAPI, deep learning OCR, OpenCV, PostgreSQL, React, Docker</dd></div><div><dt><span lang="en">Source</span><span lang="vi">Mã nguồn</span></dt><dd><span lang="en">Not public</span><span lang="vi">Không công khai</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="case-body section tint">
+      <div class="container">
+        <figure class="diagram">
+  <div class="scroll" tabindex="0" role="group" aria-label="Architecture diagram, scrolls sideways on small screens" data-label-vi="Sơ đồ kiến trúc, cuộn ngang trên màn hình nhỏ"><svg viewBox="0 0 674 342" role="img" aria-label="Document OCR architecture: the React app uploads to FastAPI with authentication and roles, a job is created, the image is preprocessed, read by the OCR model, parsed into fields, and checked by a validation gate before being saved to PostgreSQL or exported." data-label-vi="Kiến trúc OCR tài liệu: ứng dụng React tải tài liệu lên FastAPI có xác thực và phân quyền, hệ thống tạo job, tiền xử lý ảnh, nhận dạng bằng mô hình OCR, bóc tách trường dữ liệu và kiểm tra qua cổng kiểm tra trước khi lưu vào PostgreSQL hoặc xuất kết quả."><path class="e" d="M150 52L184 52"/><path class="ah" d="M184 52l-8 -4.5v9z"/><path class="e" d="M320 52L354 52"/><path class="ah" d="M354 52l-8 -4.5v9z"/><path class="e" d="M422 82L422 111L82 111L82 140"/><path class="ah" d="M82 140l-4.5 -8h9z"/><path class="e" d="M150 170L184 170"/><path class="ah" d="M184 170l-8 -4.5v9z"/><path class="e" d="M320 170L354 170"/><path class="ah" d="M354 170l-8 -4.5v9z"/><path class="e" d="M490 170L524 170"/><path class="ah" d="M524 170l-8 -4.5v9z"/><path class="e" d="M592 200L592 262"/><path class="ah" d="M592 262l-4.5 -8h9z"/><path class="e" d="M548 200L548 231L422 231L422 262"/><path class="ah" d="M422 262l-4.5 -8h9z"/><rect class="n" x="14" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="50">React app</text><text lang="vi" class="t" x="26" y="50">Ứng dụng React</text><text lang="en" class="s" x="26" y="68">upload, review</text><text lang="vi" class="s" x="26" y="68">tải lên, xem lại</text><rect class="n" x="184" y="22" width="136" height="60" rx="8"/><text class="t" x="196" y="50">FastAPI</text><text lang="en" class="s" x="196" y="68">login, roles</text><text lang="vi" class="s" x="196" y="68">đăng nhập, quyền</text><rect class="n" x="354" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="50">Job state</text><text lang="vi" class="t" x="366" y="50">Trạng thái job</text><text lang="en" class="s" x="366" y="68">track each file</text><text lang="vi" class="s" x="366" y="68">theo dõi từng tệp</text><rect class="n" x="14" y="140" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="168">Preprocess</text><text lang="vi" class="t" x="26" y="168">Tiền xử lý</text><text class="s" x="26" y="186">OpenCV</text><rect class="n" x="184" y="140" width="136" height="60" rx="8"/><text lang="en" class="t" x="196" y="168">OCR model</text><text lang="vi" class="t" x="196" y="168">Mô hình OCR</text><text lang="en" class="s" x="196" y="186">Vietnamese text</text><text lang="vi" class="s" x="196" y="186">chữ tiếng Việt</text><rect class="n" x="354" y="140" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="168">Field parsing</text><text lang="vi" class="t" x="366" y="168">Bóc tách</text><text lang="en" class="s" x="366" y="186">text to fields</text><text lang="vi" class="s" x="366" y="186">chữ thành trường</text><rect class="g" x="524" y="140" width="136" height="60" rx="8"/><rect class="gt" x="642" y="135" width="10" height="10" transform="rotate(45 647 140)"/><text lang="en" class="t gt" x="536" y="168">Validation gate</text><text lang="vi" class="t gt" x="536" y="168">Cổng kiểm tra</text><text lang="en" class="s" x="536" y="186">check each field</text><text lang="vi" class="s" x="536" y="186">từng trường</text><rect class="st" x="354" y="262" width="136" height="60" rx="4"/><path class="e" d="M354 271h136" opacity=".5"/><text class="t" x="366" y="293">PostgreSQL</text><text lang="en" class="s" x="366" y="311">documents, fields</text><text lang="vi" class="s" x="366" y="311">tài liệu, trường</text><rect class="x" x="524" y="262" width="136" height="60" rx="8"/><text lang="en" class="t" x="536" y="290">Export</text><text lang="vi" class="t" x="536" y="290">Xuất kết quả</text><text lang="en" class="s" x="536" y="308">structured data</text><text lang="vi" class="s" x="536" y="308">dữ liệu cấu trúc</text></svg></div>
+  <figcaption><span lang="en">Component view. The source code is not public, so this stays at the architecture level.</span><span lang="vi">Sơ đồ thành phần. Mã nguồn không công khai nên chỉ trình bày ở mức kiến trúc.</span></figcaption>
+</figure>
+        <section class="case-block"><h2><span lang="en">Problem</span><span lang="vi">Bài toán</span></h2><div><div class="prose"><p lang="en">Land certificates and identity documents contain the data an office needs, but only as photos and scans. Layouts vary, stamps overlap text, and Vietnamese diacritics change meaning, so raw OCR text is not ready to be filed.</p>
+<p lang="vi">Giấy chứng nhận quyền sử dụng đất và giấy tờ tùy thân chứa dữ liệu mà cơ quan cần, nhưng chỉ ở dạng ảnh. Bố cục khác nhau, con dấu đè lên chữ và dấu thanh tiếng Việt làm thay đổi nghĩa, nên văn bản OCR thô chưa thể dùng để nhập hồ sơ.</p></div></div></section>
+<section class="case-block"><h2><span lang="en">Solution</span><span lang="vi">Giải pháp</span></h2><div><div class="prose"><p lang="en">Treat recognition as one stage of a longer pipeline. Clean the image, read it, map the text to named fields, check each field, and only then release the data.</p>
+<p lang="vi">Coi nhận dạng là một bước trong pipeline dài hơn: làm sạch ảnh, đọc chữ, gán vào trường dữ liệu, kiểm tra từng trường rồi mới xuất dữ liệu.</p></div></div></section>
+<section class="case-block"><h2><span lang="en">Pipeline</span><span lang="vi">Luồng xử lý</span></h2><div><ol class="steps">
+  <li><span><b><span lang="en">Upload</span><span lang="vi">Tải lên</span></b>. <span lang="en">A signed-in user with the right role uploads images or PDFs in the React app.</span><span lang="vi">Người dùng đã đăng nhập và có quyền phù hợp tải ảnh hoặc PDF lên ứng dụng React.</span></span></li>
+  <li><span><b><span lang="en">Create a job</span><span lang="vi">Tạo job</span></b>. <span lang="en">Each file gets a tracked state, so slow recognition never blocks the interface.</span><span lang="vi">Mỗi tệp có trạng thái riêng, nên việc nhận dạng chậm không làm treo giao diện.</span></span></li>
+  <li><span><b><span lang="en">Preprocess</span><span lang="vi">Tiền xử lý</span></b>. <span lang="en">OpenCV prepares the image for reading.</span><span lang="vi">OpenCV xử lý ảnh trước khi nhận dạng.</span></span></li>
+  <li><span><b><span lang="en">Recognize</span><span lang="vi">Nhận dạng</span></b>. <span lang="en">A deep-learning OCR model reads the Vietnamese text.</span><span lang="vi">Mô hình OCR học sâu đọc chữ tiếng Việt.</span></span></li>
+  <li><span><b><span lang="en">Parse</span><span lang="vi">Bóc tách</span></b>. <span lang="en">The text is mapped to named fields for that document type.</span><span lang="vi">Văn bản được chuyển thành các trường dữ liệu theo từng loại giấy tờ.</span></span></li>
+  <li class="gate"><span><b><span lang="en">Validate</span><span lang="vi">Kiểm tra</span></b>. <span lang="en">Fields are checked before they are accepted.</span><span lang="vi">Các trường được kiểm tra trước khi được chấp nhận.</span></span></li>
+  <li><span><b><span lang="en">Store and export</span><span lang="vi">Lưu và xuất</span></b>. <span lang="en">Accepted data is stored in PostgreSQL and exported as structured results.</span><span lang="vi">Dữ liệu đạt yêu cầu được lưu vào PostgreSQL và xuất ra dạng có cấu trúc.</span></span></li>
+</ol></div></section>
+<section class="case-block"><h2><span lang="en">What I built</span><span lang="vi">Những gì tôi xây dựng</span></h2><div><ul class="bullets">
+  <li><span lang="en">The path from upload to export: preprocessing, OCR model integration, parsing, and validation.</span><span lang="vi">Luồng từ tải lên đến xuất kết quả: tiền xử lý, tích hợp mô hình OCR, bóc tách và kiểm tra.</span></li>
+  <li><span lang="en">The FastAPI backend with authentication, roles, and job state.</span><span lang="vi">Backend FastAPI có xác thực, phân quyền và trạng thái job.</span></li>
+  <li><span lang="en">The React interface and the Docker deployment.</span><span lang="vi">Giao diện React và phần triển khai bằng Docker.</span></li>
+</ul></div></section>
+<section class="case-block"><h2><span lang="en">Engineering challenges</span><span lang="vi">Thách thức kỹ thuật</span></h2><div><dl class="pairs">
+  <div><dt><span lang="en">Many document types</span><span lang="vi">Nhiều loại giấy tờ</span></dt><dd><span lang="en">ID cards have fixed regions; land records do not. Parsing is kept separate from recognition so that each type can have its own rules.</span><span lang="vi">Thẻ căn cước có các vùng cố định, hồ sơ đất đai thì không. Bước bóc tách được tách riêng khỏi bước nhận dạng để mỗi loại có quy tắc riêng.</span></dd></div>
+  <div><dt><span lang="en">Long-running work</span><span lang="vi">Tác vụ chạy lâu</span></dt><dd><span lang="en">Recognition takes far longer than a web request should, so progress is tied to the job, not to the connection.</span><span lang="vi">Nhận dạng mất nhiều thời gian hơn một request thông thường, nên tiến độ gắn với job chứ không gắn với kết nối.</span></dd></div>
+</dl></div></section>
+<section class="case-block"><h2><span lang="en">Key decisions</span><span lang="vi">Quyết định chính</span></h2><div><dl class="pairs">
+  <div><dt><span lang="en">Validate fields, not just text</span><span lang="vi">Kiểm tra từng trường, không chỉ văn bản</span></dt><dd><span lang="en">A confident model can still misread a digit. Rules catch values that cannot be right.</span><span lang="vi">Mô hình có độ tin cậy cao vẫn có thể đọc sai một chữ số. Quy tắc kiểm tra phát hiện các giá trị không thể đúng.</span></dd></div>
+  <div><dt><span lang="en">Keep access control in the same service</span><span lang="vi">Phân quyền ngay trong cùng dịch vụ</span></dt><dd><span lang="en">The documents contain personal data, so sign-in and roles are part of the pipeline, not an afterthought.</span><span lang="vi">Giấy tờ chứa dữ liệu cá nhân, nên đăng nhập và phân quyền là một phần của pipeline ngay từ đầu.</span></dd></div>
+</dl></div></section>
+<section class="case-block"><h2><span lang="en">Related public code</span><span lang="vi">Mã nguồn công khai liên quan</span></h2><div><div class="prose"><p lang="en">The source code for this project is not public. Two public repositories apply a similar approach to ID cards: <a href="https://github.com/phamtho034ls/OCR_QC" target="_blank" rel="noopener noreferrer">OCR_QC</a> (image quality, card detection, perspective correction, region cropping, and field validation) and <a href="https://github.com/phamtho034ls/OCR_CCCD" target="_blank" rel="noopener noreferrer">OCR_CCCD</a> (offline, with swappable OCR engines).</p>
+<p lang="vi">Mã nguồn dự án này không công khai. Hai repo công khai áp dụng cách làm tương tự trên thẻ căn cước: <a href="https://github.com/phamtho034ls/OCR_QC" target="_blank" rel="noopener noreferrer">OCR_QC</a> (chất lượng ảnh, phát hiện thẻ, chỉnh phối cảnh, cắt vùng và kiểm tra trường) và <a href="https://github.com/phamtho034ls/OCR_CCCD" target="_blank" rel="noopener noreferrer">OCR_CCCD</a> (chạy offline, đổi được OCR engine).</p></div></div></section>
+        <nav class="case-block" aria-label="Next project" data-label-vi="Dự án tiếp theo"><h2><span lang="en">Next project</span><span lang="vi">Dự án tiếp theo</span></h2><p><a href="faceid-attendance.html"><span lang="en">FaceID Attendance</span><span lang="vi">Chấm công FaceID</span></a></p></nav>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container"><p>© 2026 <span lang="en">Pham Ngoc Tho</span><span lang="vi">Phạm Ngọc Thọ</span></p><p><span lang="en">Fullstack AI Engineer, Ninh Binh, Viet Nam</span><span lang="vi">Fullstack AI Engineer, Ninh Bình, Việt Nam</span></p></div></footer>
+</body>
+</html>

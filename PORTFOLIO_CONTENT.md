@@ -1,113 +1,64 @@
-# Portfolio — Phạm Ngọc Thọ · AI Engineer
+# Nội dung portfolio: Phạm Ngọc Thọ, Fullstack AI Engineer
 
----
+Tệp này là bản tóm tắt nội dung và nguồn bằng chứng. Nội dung hiển thị chính thức nằm trong `index.html` và `projects/*.html` (song ngữ Anh, Việt).
 
-## Giới thiệu
+## Định vị
 
-**AI Engineer** · Applied AI · RAG/LLM · Document AI · Computer Vision
+> Tôi xây dựng hệ thống AI biết tự kiểm chứng kết quả trước khi đến tay người dùng, từ mô hình, dữ liệu đến API và giao diện.
 
-> Xây dựng hệ thống AI từ dữ liệu thô đến sản phẩm vận hành được — đúng ngữ cảnh, đủ nhanh, có thể kiểm tra.
+Fullstack AI Engineer tại JVB Việt Nam, chi nhánh Ninh Bình từ tháng 12/2026. Định hướng: AI Tech Lead.
 
-Tôi là AI Engineer tại VDCD Ninh Bình, tập trung xây dựng hệ thống AI end-to-end: từ RAG/LLM, AI Agents, OCR/Document AI đến Computer Vision. Quan tâm đến toàn bộ hệ thống — retrieval quality, latency, validation, bảo mật — không chỉ chất lượng model.
+## Dự án
 
-| FOCUS | DOCUMENT AI | VISION | STACK |
-|---|---|---|---|
-| RAG & AI Agents | OCR & Structured Extraction | Computer Vision | Python · FastAPI · PostgreSQL · Qdrant |
+Đếm người nằm ở mục "Dự án và mã nguồn công khai khác", các dự án còn lại là dự án tiêu biểu.
 
----
+| Dự án | Nội dung | Nguồn bằng chứng |
+|---|---|---|
+| Government AI Copilot | RAG pháp luật cấp Khoản, hybrid retrieval, RRF, rerank, kiểm tra đủ Khoản và trích dẫn | Repo công khai [RAGCHATBOTV2](https://github.com/phamtho034ls/RAGCHATBOTV2) |
+| OCR tài liệu | Tải lên, tiền xử lý, OCR, bóc tách, kiểm tra, xuất dữ liệu; đăng nhập, phân quyền, trạng thái job | Thông tin chủ sở hữu cung cấp, mã nguồn không công khai |
+| Chấm công FaceID | ArcFace INT8, YuNet, MiniFASNet tùy chọn, chống trùng 1:N, so khớp 1:1 trong RAM | Repo công khai [FaceId](https://github.com/phamtho034ls/FaceId); phần .NET 8 và React do chủ sở hữu cung cấp |
+| Đếm người | YOLO, RT-DETR, ByteTrack, WebSocket, React | Mã nguồn nội bộ, không công khai |
 
-## Dự án AI tiêu biểu
-
-### 01. Government AI Copilot — Trợ lý tra cứu pháp luật
-`Applied AI System` · `RAG / LLM / LEGAL AI` · [GitHub ↗](https://github.com/phamtho034ls/RAGCHATBOTV2)
-
-Hệ thống RAG tra cứu văn bản pháp luật Việt Nam — tìm đúng văn bản, đúng điều khoản, trả lời có căn cứ rõ ràng.
-
-Pipeline kết hợp semantic search + full-text search, hợp nhất bằng RRF, reranking, query rewriting và validation. Quản lý hội thoại đa lượt, cache và kiểm tra câu trả lời để giảm thiểu hallucination.
-
-**Công nghệ:** Python · FastAPI · PostgreSQL · Qdrant · Redis · React · Sentence Transformers · OpenAI API
-
-**Kỹ thuật:** Hybrid Retrieval · RRF · Reranking · Query Rewriting · Query Routing · AI Agent · Answer Validation · Legal Citation
-
----
-
-### 02. OCR_V3 — Vietnamese Document Intelligence
-`Private Project` · `OCR / DOCUMENT AI`
-
-Hệ thống OCR và Document Intelligence số hóa tài liệu tiếng Việt: CCCD, hồ sơ nhà đất, PDF, biểu mẫu có cấu trúc.
-
-Pipeline đầy đủ từ upload → image preprocessing → OCR → parsing → validation → export. Tích hợp authentication, phân quyền và quản lý trạng thái job.
-
-**Công nghệ:** Python · FastAPI · PostgreSQL · React · OpenCV · Docker
-
-**Kỹ thuật:** Vietnamese OCR · CCCD Processing · PDF Processing · Structured Extraction · Data Validation · Job Management · Export Pipeline
-
----
-
-### 03. Face AI — Face Enrollment & Verification
-`Applied AI System` · `COMPUTER VISION / BIOMETRICS` · [GitHub ↗](https://github.com/phamtho034ls/FaceId)
-
-Microservice nhận diện và xác thực khuôn mặt cho luồng đăng ký người dùng và chấm công.
-
-Hỗ trợ enrollment qua video đa góc, face detection + alignment + embedding, xác thực 1:1, liveness detection và chống trùng khuôn mặt. Tối ưu inference trên CPU, tích hợp được với hệ thống HRM.
-
-**Công nghệ:** Python · FastAPI · OpenCV · ONNX Runtime · YuNet · ArcFace · MiniFASNet
-
-**Kỹ thuật:** Video Enrollment · Face Detection · Face Alignment · 1:1 Verification · Liveness Detection · Anti-Duplicate · RAM Vector Cache
-
----
-
-### Japanese Study RAG Chatbot
-`Personal Project` · `RAG / NLP / EDUCATION` · [GitHub ↗](https://github.com/phamtho034ls/ChatBotJPN)
-
-Chatbot RAG tra cứu tài liệu học tiếng Nhật dạng PDF/DOCX. Tự động ingest tài liệu, tạo embedding và semantic retrieval trước khi sinh câu trả lời.
-
-**Công nghệ:** Python · Sentence Transformers · FAISS · ChromaDB · PyMuPDF · Tesseract OCR · Streamlit
-
----
-
-## Về bản thân
-
-**Xây dựng AI để giải quyết bài toán thực tế.**
-
-Tôi biến mô hình AI thành hệ thống vận hành được — từ dữ liệu, embeddings, retrieval đến API, database và giao diện. Không dừng ở thử nghiệm, tôi quan tâm đến retrieval quality, latency, caching, validation và bảo mật của toàn hệ thống.
-
----
+Mã nguồn công khai khác: [OCR_QC](https://github.com/phamtho034ls/OCR_QC), [OCR_CCCD](https://github.com/phamtho034ls/OCR_CCCD), [ChatBotJPN](https://github.com/phamtho034ls/ChatBotJPN), [Back_end_TopZoneShop](https://github.com/phamtho034ls/Back_end_TopZoneShop).
 
 ## Kinh nghiệm
 
-### AI Engineer · VDCD Ninh Bình
-**Hiện tại** — Tập trung RAG/LLM, OCR/Document AI và Computer Vision.
+### Fullstack AI Engineer, JVB Việt Nam, chi nhánh Ninh Bình (từ 12/2026)
 
-- Thiết kế pipeline AI inference end-to-end: từ dữ liệu đầu vào đến API và giao diện.
-- Xây dựng và tối ưu hệ thống RAG: vector database, hybrid retrieval, reranking, answer validation.
-- Phát triển pipeline OCR/Document AI cho tài liệu tiếng Việt có cấu trúc.
-- Xây dựng thành phần Computer Vision cho nhận diện và xác thực khuôn mặt.
-- Kiểm thử API, profiling hiệu năng, phân tích lỗi và tối ưu latency.
+### Instructor, Học viện Công nghệ Gen AI / Army Technology (04/2026 – nay)
 
-### Instructor · MindX Technology School
-**2025 — Hiện tại** — Giảng dạy lập trình qua project thực hành.
+- Giảng dạy các kỹ năng công nghệ cho học sinh như Robotics và lập trình.
 
-- Hướng dẫn React, Python, Scratch cho học viên các cấp.
-- Hỗ trợ debug, review code và tư duy giải quyết vấn đề.
+### AI Engineer, VDCD Ninh Bình (03/2026 – 11/2026)
 
----
+- Thiết kế pipeline AI trọn vẹn, từ dữ liệu đầu vào đến API và giao diện.
+- Xây dựng và tối ưu hệ thống RAG: truy xuất lai, cơ sở dữ liệu vector, xếp hạng lại và kiểm chứng câu trả lời.
+- Phát triển pipeline OCR và Document AI cho tài liệu tiếng Việt có cấu trúc.
+- Xây dựng các thành phần thị giác máy tính để nhận diện và xác thực khuôn mặt.
+- Kiểm thử API, đo hiệu năng, phân tích lỗi và giảm độ trễ.
 
-## Năng lực kỹ thuật
+### Instructor, MindX Technology School (2025 – 03/2026)
 
-| Nhóm | Kỹ năng |
+- Giảng dạy React, Python, Scratch qua bài học và dự án thực hành.
+- Hỗ trợ học viên xây dựng dự án, gỡ lỗi và review code.
+- Hướng dẫn tư duy giải quyết vấn đề và phản hồi về tiến độ của học viên.
+
+## Chuyên môn
+
+| Nhóm | Đã có code trong dự án |
 |---|---|
-| **AI · RAG · LLM** | RAG, AI Agents, Hybrid Retrieval, Semantic Search, Full-text Search, RRF, Reranking, Query Rewriting, Prompt Engineering, Answer Validation |
-| **OCR · Document AI · Vision** | OCR Pipelines, Document Processing, Image Preprocessing, Structured Extraction, OpenCV, Face Detection, Face Verification, Liveness Detection, ONNX Runtime |
-| **Backend · AI Services** | Python, FastAPI, Pydantic, SQLAlchemy, REST API, Async Python |
-| **Data · Retrieval** | PostgreSQL, Qdrant, Redis, FAISS, ChromaDB, Vector Search, Caching |
-| **Frontend · DevOps** | React, TypeScript, Docker, Linux, Nginx, Git |
+| LLM và AI agent | RAG, Hybrid retrieval, RRF, Reranking, Query rewriting, Answer validation, Intent routing, OpenAI API |
+| AI và học máy | PyTorch, Hugging Face Transformers, Sentence Transformers, PhoBERT, ONNX Runtime, mô hình INT8 |
+| Thị giác máy tính và OCR | OpenCV, PaddleOCR, DeepSeek-OCR, ArcFace, YuNet, YOLO, RT-DETR, ByteTrack |
+| Backend | Python, FastAPI, Pydantic, SQLAlchemy, Alembic, WebSocket, Java, Spring Boot |
+| Frontend | React, TypeScript, JavaScript, Vite, Tailwind CSS, HTML, CSS |
+| Dữ liệu và hạ tầng | PostgreSQL, Qdrant, Redis, FAISS, MySQL, Docker, Linux, Nginx, Git |
 
----
+Đã tìm hiểu: .NET 8, MongoDB, LLM function calling.
 
-## Học vấn & Chứng chỉ
+## Học vấn và chứng chỉ
 
-**Cử nhân Trí tuệ nhân tạo** — Đại học Thăng Long · Hà Nội
+Cử nhân Trí tuệ nhân tạo, Đại học Thăng Long, Hà Nội.
 
 | Chứng chỉ | Nơi cấp | Năm |
 |---|---|---|
@@ -115,15 +66,11 @@ Tôi biến mô hình AI thành hệ thống vận hành được — từ dữ 
 | AI | Cole | 2025 |
 | LLMOps | Cole | 2026 |
 
----
-
 ## Liên hệ
 
-**Cùng xây dựng những sản phẩm AI có giá trị thực tế.**
+Sẵn sàng trao đổi và hợp tác dự án về RAG, AI agent, Document AI hoặc thị giác máy tính.
 
-Tôi quan tâm đến các cơ hội AI Engineer / Applied AI Engineer và dự án liên quan đến RAG, LLM, AI Agents, Document AI, OCR hoặc Computer Vision.
-
-- 📧 [phamtho034ls@gmail.com](mailto:phamtho034ls@gmail.com)
-- 🐙 [github.com/phamtho034ls](https://github.com/phamtho034ls)
-- 💼 [LinkedIn · Thọ Phạm Ngọc](https://www.linkedin.com/in/th%E1%BB%8D-ph%E1%BA%A1m-ng%E1%BB%8Dc-2921b2319/)
-- 📍 Ninh Bình, Việt Nam
+- [phamtho034ls@gmail.com](mailto:phamtho034ls@gmail.com)
+- [github.com/phamtho034ls](https://github.com/phamtho034ls)
+- [LinkedIn](https://www.linkedin.com/in/tho-pham-b566552b6/)
+- Ninh Bình, Việt Nam

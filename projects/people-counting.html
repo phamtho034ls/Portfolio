@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-title-vi="Đếm người | Phạm Ngọc Thọ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People Counting | Pham Ngoc Tho</title>
+  <meta name="description" content="Case study: people counting on live and recorded video with YOLO, RT-DETR, ByteTrack, FastAPI WebSocket, and React.">
+  <meta name="author" content="Pham Ngoc Tho">
+  <meta name="theme-color" content="#f1f4f5">
+  <link rel="canonical" href="https://portfolio-phamtho.vercel.app/projects/people-counting.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pham Ngoc Tho">
+  <meta property="og:title" content="People Counting | Pham Ngoc Tho">
+  <meta property="og:description" content="Case study: people counting on live and recorded video with YOLO, RT-DETR, ByteTrack, FastAPI WebSocket, and React.">
+  <meta property="og:url" content="https://portfolio-phamtho.vercel.app/projects/people-counting.html">
+  <meta property="og:image" content="https://portfolio-phamtho.vercel.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230c2a35'/%3E%3Cpath fill='none' stroke='%23f5b83d' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' d='M7.5 10.5C10.5 10.5 12 12.5 12 15.5V26M12 16.5C12 12.8 14 10.5 16.8 10.5C19.8 10.5 21.5 12.8 21.5 16.5V25.5C21.5 29.8 19.5 32.3 15.5 32.3M21.5 24C21.5 21 23.6 18.8 26.5 18.8C29.5 18.8 31.8 21 31.8 24C31.8 27 29.5 29.2 26.5 29.2C23.6 29.2 21.5 27 21.5 24Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    // Runs before first paint: saved choice first, then browser language, English otherwise.
+    (() => {
+      let lang = null;
+      try { lang = localStorage.getItem('portfolio_lang'); } catch { /* storage blocked */ }
+      if (lang !== 'en' && lang !== 'vi') lang = navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="vi">Bỏ qua điều hướng</span></a>
+  <header class="site-header">
+    <nav class="container navigation" aria-label="Main" data-label-vi="Điều hướng chính">
+      <a class="brand" href="../index.html#home"><span lang="en">Pham Ngoc Tho</span><span lang="vi">Phạm Ngọc Thọ</span></a>
+      <div class="nav-menu" id="nav-menu">
+        <a href="../index.html#about"><span lang="en">About</span><span lang="vi">Giới thiệu</span></a>
+        <a href="../index.html#skills"><span lang="en">Expertise</span><span lang="vi">Chuyên môn</span></a>
+        <a href="../index.html#projects"><span lang="en">Projects</span><span lang="vi">Dự án</span></a>
+        <a href="../index.html#experience"><span lang="en">Experience</span><span lang="vi">Kinh nghiệm</span></a>
+        <a href="../index.html#education"><span lang="en">Education</span><span lang="vi">Học vấn</span></a>
+        <a href="../index.html#contact"><span lang="en">Contact</span><span lang="vi">Liên hệ</span></a>
+      </div>
+      <div class="nav-right">
+        <button class="lang-toggle" type="button" lang="vi-VN">Tiếng Việt</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+
+    <section class="case-head">
+      <div class="container">
+        <p><a href="../index.html#projects"><span lang="en">All projects</span><span lang="vi">Tất cả dự án</span></a></p>
+        <h1><span lang="en">People Counting</span><span lang="vi">Đếm người</span></h1>
+        <p lang="en" class="lede">A tool that counts people in live and recorded video and makes it easy to compare detection models on the same footage.</p>
+<p lang="vi" class="lede">Công cụ đếm người trong video trực tiếp và video ghi sẵn, giúp so sánh các mô hình phát hiện trên cùng một đoạn video.</p>
+        <dl class="facts"><div><dt><span lang="en">My role</span><span lang="vi">Vai trò của tôi</span></dt><dd><span lang="en">Backend, inference, and interface.</span><span lang="vi">Backend, suy luận và giao diện.</span></dd></div><div><dt><span lang="en">Stack</span><span lang="vi">Công nghệ</span></dt><dd>Python, FastAPI, WebSocket, PyTorch, Ultralytics YOLO and RT-DETR, ByteTrack, OpenCV, React, Vite, Tailwind</dd></div><div><dt><span lang="en">Source</span><span lang="vi">Mã nguồn</span></dt><dd><span lang="en">Not public</span><span lang="vi">Không công khai</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="case-body section tint">
+      <div class="container">
+        <figure class="diagram">
+  <div class="scroll" tabindex="0" role="group" aria-label="Architecture diagram, scrolls sideways on small screens" data-label-vi="Sơ đồ kiến trúc, cuộn ngang trên màn hình nhỏ"><svg viewBox="0 0 674 336" role="img" aria-label="People counting architecture: a phone camera streams frames over WebSocket to a hub, a detector pool finds people, ByteTrack assigns track IDs, and the count returns to the dashboard. Uploaded video is processed frame by frame into per-second counts, an annotated video, and a JSON report." data-label-vi="Kiến trúc đếm người: camera điện thoại gửi khung hình qua WebSocket tới hub, bộ phát hiện tìm người, ByteTrack gán ID, số lượng trả về dashboard. Video tải lên được xử lý từng khung hình thành số người theo giây, video có khung nhận diện và báo cáo JSON."><path class="e" d="M150 52L184 52"/><path class="ah" d="M184 52l-8 -4.5v9z"/><path class="e" d="M320 52L354 52"/><path class="ah" d="M354 52l-8 -4.5v9z"/><path class="e" d="M490 52L524 52"/><path class="ah" d="M524 52l-8 -4.5v9z"/><path class="e" d="M592 82L592 166L320 166"/><path class="ah" d="M320 166l8 -4.5v9z"/><path class="e" d="M150 286L184 286"/><path class="ah" d="M184 286l-8 -4.5v9z"/><path class="e" d="M320 286L354 286"/><path class="ah" d="M354 286l-8 -4.5v9z"/><path class="e" d="M490 286L524 286"/><path class="ah" d="M524 286l-8 -4.5v9z"/><rect class="n" x="14" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="50">Phone camera</text><text lang="vi" class="t" x="26" y="50">Điện thoại</text><text lang="en" class="s" x="26" y="68">JPEG frames</text><text lang="vi" class="s" x="26" y="68">khung hình JPEG</text><rect class="n" x="184" y="22" width="136" height="60" rx="8"/><text class="t" x="196" y="50">WebSocket hub</text><text class="s" x="196" y="68">FastAPI</text><rect class="n" x="354" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="50">Detector pool</text><text lang="vi" class="t" x="366" y="50">Nhóm mô hình</text><text lang="en" class="s" x="366" y="68">switchable weights</text><text lang="vi" class="s" x="366" y="68">đổi được trọng số</text><rect class="n" x="524" y="22" width="136" height="60" rx="8"/><text class="t" x="536" y="50">ByteTrack</text><text lang="en" class="s" x="536" y="68">track IDs</text><text lang="vi" class="s" x="536" y="68">ID theo dõi</text><rect class="n" x="184" y="136" width="136" height="60" rx="8"/><text class="t" x="196" y="164">Dashboard</text><text lang="en" class="s" x="196" y="182">React, live count</text><text lang="vi" class="s" x="196" y="182">React, trực tiếp</text><rect class="x" x="14" y="256" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="291">Uploaded video</text><text lang="vi" class="t" x="26" y="291">Video tải lên</text><rect class="n" x="184" y="256" width="136" height="60" rx="8"/><text lang="en" class="t" x="196" y="284">Frame detection</text><text lang="vi" class="t" x="196" y="284">Phát hiện người</text><text lang="en" class="s" x="196" y="302">YOLO or RT-DETR</text><text lang="vi" class="s" x="196" y="302">YOLO / RT-DETR</text><rect class="n" x="354" y="256" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="284">Count / second</text><text lang="vi" class="t" x="366" y="284">Đếm mỗi giây</text><text lang="en" class="s" x="366" y="302">max, average</text><text lang="vi" class="s" x="366" y="302">cao nhất, trung bình</text><rect class="st" x="524" y="256" width="136" height="60" rx="4"/><path class="e" d="M524 265h136" opacity=".5"/><text lang="en" class="t" x="536" y="287">Report</text><text lang="vi" class="t" x="536" y="287">Báo cáo</text><text class="s" x="536" y="305">video, JSON</text></svg></div>
+  <figcaption><span lang="en">Top: live stream. Bottom: uploaded video.</span><span lang="vi">Trên: luồng trực tiếp. Dưới: video tải lên.</span></figcaption>
+</figure>
+        <section class="case-block"><h2><span lang="en">Problem</span><span lang="vi">Bài toán</span></h2><div><div class="prose"><p lang="en">Published benchmark scores say little about how a detector performs at a specific camera angle and crowd density. It helps to see models run on your own footage and to try a live view before installing cameras.</p>
+<p lang="vi">Điểm benchmark được công bố không cho biết nhiều về hiệu quả của mô hình ở một góc camera và mật độ người cụ thể. Cần xem mô hình chạy trên chính video của mình và thử trực tiếp trước khi lắp camera.</p></div></div></section>
+<section class="case-block"><h2><span lang="en">Solution</span><span lang="vi">Giải pháp</span></h2><div><div class="prose"><p lang="en">One backend with two inputs. Uploaded videos get a full frame-by-frame report. A phone browser can act as a live camera, with results sent back to the phone and to any open dashboard.</p>
+<p lang="vi">Một backend với hai đầu vào. Video tải lên được phân tích từng khung hình và có báo cáo. Trình duyệt trên điện thoại có thể làm camera trực tiếp, kết quả được gửi về điện thoại và các dashboard đang mở.</p></div></div></section>
+<section class="case-block"><h2><span lang="en">Live path</span><span lang="vi">Luồng trực tiếp</span></h2><div><ol class="steps">
+  <li><span><b><span lang="en">Stream</span><span lang="vi">Truyền hình ảnh</span></b>. <span lang="en">The phone sends JPEG frames over a WebSocket, identified by client and role.</span><span lang="vi">Điện thoại gửi khung hình JPEG qua WebSocket, được phân biệt theo client và vai trò.</span></span></li>
+  <li><span><b><span lang="en">Detect</span><span lang="vi">Phát hiện</span></b>. <span lang="en">A pool loads each set of weights once, then reuses it.</span><span lang="vi">Nhóm mô hình nạp mỗi bộ trọng số một lần rồi dùng lại.</span></span></li>
+  <li><span><b><span lang="en">Track</span><span lang="vi">Theo dõi</span></b>. <span lang="en">ByteTrack assigns IDs. Only the person class is kept.</span><span lang="vi">ByteTrack gán ID. Chỉ giữ lớp người.</span></span></li>
+  <li><span><b><span lang="en">Broadcast</span><span lang="vi">Phát kết quả</span></b>. <span lang="en">Bounding boxes, the count, the frame rate, and the latency are sent to every connected viewer.</span><span lang="vi">Khung nhận diện, số người, tốc độ khung hình và độ trễ được gửi tới mọi người xem.</span></span></li>
+</ol></div></section>
+<section class="case-block"><h2><span lang="en">What I built</span><span lang="vi">Những gì tôi xây dựng</span></h2><div><ul class="bullets">
+  <li><span lang="en">The detector wrapper that loads YOLO or RT-DETR weights from a file and uses a GPU when available.</span><span lang="vi">Lớp phát hiện nạp trọng số YOLO hoặc RT-DETR từ tệp và dùng GPU khi có.</span></li>
+  <li><span lang="en">Video analysis with per-second maximum counts, averages, an annotated video, and a JSON report.</span><span lang="vi">Phân tích video: số người cao nhất mỗi giây, số trung bình, video có khung nhận diện và báo cáo JSON.</span></li>
+  <li><span lang="en">The WebSocket hub, phone camera page, and React dashboard.</span><span lang="vi">WebSocket hub, trang camera điện thoại và dashboard React.</span></li>
+</ul></div></section>
+<section class="case-block"><h2><span lang="en">Engineering challenges</span><span lang="vi">Thách thức kỹ thuật</span></h2><div><dl class="pairs">
+  <div><dt><span lang="en">Dropped and replaced connections</span><span lang="vi">Kết nối bị rớt và bị thay thế</span></dt><dd><span lang="en">A phone that reconnects replaces its old socket, and disconnected dashboards are removed when a broadcast fails.</span><span lang="vi">Khi điện thoại kết nối lại, socket cũ được thay thế; dashboard mất kết nối bị gỡ khi phát kết quả thất bại.</span></dd></div>
+  <div><dt><span lang="en">Video that browsers can play</span><span lang="vi">Video xem được trên trình duyệt</span></dt><dd><span lang="en">OpenCV output is transcoded so the annotated result plays directly on the page.</span><span lang="vi">Video do OpenCV xuất ra được chuyển mã để xem trực tiếp trên trang.</span></dd></div>
+</dl></div></section>
+<section class="case-block"><h2><span lang="en">Key decisions</span><span lang="vi">Quyết định chính</span></h2><div><dl class="pairs">
+  <div><dt><span lang="en">Switch models per client at runtime</span><span lang="vi">Đổi mô hình cho từng client khi đang chạy</span></dt><dd><span lang="en">This makes side-by-side comparison quick. The trade-off is memory, since every loaded model stays in the pool.</span><span lang="vi">Giúp so sánh nhanh. Đổi lại, tốn bộ nhớ vì mọi mô hình đã nạp đều được giữ lại.</span></dd></div>
+  <div><dt><span lang="en">Report the per-second maximum</span><span lang="vi">Lấy số cao nhất trong mỗi giây</span></dt><dd><span lang="en">A missed detection in one frame does not lower the count for that second.</span><span lang="vi">Nếu một khung hình phát hiện sót, số đếm của giây đó vẫn không bị giảm.</span></dd></div>
+</dl></div></section>
+<section class="case-block"><h2><span lang="en">Known limits</span><span lang="vi">Giới hạn đã biết</span></h2><div><ul class="bullets">
+  <li><span lang="en">It reports how many people are visible, not how many unique people passed by.</span><span lang="vi">Hệ thống báo số người đang nhìn thấy, không phải số người riêng biệt đã đi qua.</span></li>
+  <li><span lang="en">Live inference runs in the connection loop, so it suits a few cameras rather than a large deployment.</span><span lang="vi">Suy luận trực tiếp chạy trong vòng lặp kết nối, nên phù hợp với vài camera hơn là một hệ thống lớn.</span></li>
+</ul></div></section>
+        <nav class="case-block" aria-label="Next project" data-label-vi="Dự án tiếp theo"><h2><span lang="en">Next project</span><span lang="vi">Dự án tiếp theo</span></h2><p><a href="government-ai-copilot.html"><span lang="en">Government AI Copilot</span><span lang="vi">Government AI Copilot</span></a></p></nav>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container"><p>© 2026 <span lang="en">Pham Ngoc Tho</span><span lang="vi">Phạm Ngọc Thọ</span></p><p><span lang="en">Fullstack AI Engineer, Ninh Binh, Viet Nam</span><span lang="vi">Fullstack AI Engineer, Ninh Bình, Việt Nam</span></p></div></footer>
+</body>
+</html>

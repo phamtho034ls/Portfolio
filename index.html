@@ -1,339 +1,250 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en" data-title-vi="Phạm Ngọc Thọ, Fullstack AI Engineer">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F4F0E8">
-  <meta name="description" content="Portfolio của Phạm Ngọc Thọ — AI Engineer tập trung vào RAG/LLM, AI Agents, OCR/Document AI và Computer Vision.">
-  <meta property="og:title" content="Phạm Ngọc Thọ — AI Engineer">
-  <meta property="og:description" content="AI Engineer · Applied AI · RAG/LLM · Document AI · Computer Vision">
+  <title>Pham Ngoc Tho, Fullstack AI Engineer</title>
+  <meta name="description" content="Portfolio of Pham Ngoc Tho, a Fullstack AI Engineer in Viet Nam building RAG, OCR, and computer vision systems with FastAPI, PostgreSQL, Qdrant, and React.">
+  <meta name="author" content="Pham Ngoc Tho">
+  <meta name="theme-color" content="#f1f4f5">
+  <link rel="canonical" href="https://portfolio-phamtho.vercel.app/">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27%23F4F0E8%27/%3E%3Ctext x=%2720%27 y=%2730%27 text-anchor=%27middle%27 font-size=%2730%27 fill=%27%23B84E35%27%3E%C2%A7%3C/text%3E%3C/svg%3E">
-  <title>Phạm Ngọc Thọ — AI Engineer</title>
+  <meta property="og:site_name" content="Pham Ngoc Tho">
+  <meta property="og:title" content="Pham Ngoc Tho, Fullstack AI Engineer">
+  <meta property="og:description" content="Portfolio of Pham Ngoc Tho, a Fullstack AI Engineer in Viet Nam building RAG, OCR, and computer vision systems with FastAPI, PostgreSQL, Qdrant, and React.">
+  <meta property="og:url" content="https://portfolio-phamtho.vercel.app/">
+  <meta property="og:image" content="https://portfolio-phamtho.vercel.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230c2a35'/%3E%3Cpath fill='none' stroke='%23f5b83d' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' d='M7.5 10.5C10.5 10.5 12 12.5 12 15.5V26M12 16.5C12 12.8 14 10.5 16.8 10.5C19.8 10.5 21.5 12.8 21.5 16.5V25.5C21.5 29.8 19.5 32.3 15.5 32.3M21.5 24C21.5 21 23.6 18.8 26.5 18.8C29.5 18.8 31.8 21 31.8 24C31.8 27 29.5 29.2 26.5 29.2C23.6 29.2 21.5 27 21.5 24Z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500,0,1;0,9..144,600,0,1;1,9..144,500,0,1;1,9..144,600,0,1&display=swap&subset=vietnamese" rel="stylesheet">
-  <style>
-    :root{--paper:#F4F0E8;--ink:#25221F;--accent:#B84E35;--muted:#625D55;--rule:#D8D0C4;--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--page:min(1160px,calc(100% - 64px));--ease:cubic-bezier(.2,.7,.2,1)}
-    *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}img,svg{display:block;max-width:100%}figure{margin:0}.container{width:var(--page);margin-inline:auto}.skip-link{position:fixed;z-index:20;top:10px;left:10px;padding:12px 16px;background:var(--ink);color:var(--paper);transform:translateY(-150%)}.skip-link:focus{transform:none}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.site-header{position:sticky;top:0;z-index:10;background:rgba(244,240,232,.96);border-bottom:1px solid var(--rule);backdrop-filter:blur(8px)}.navigation{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-size:14px;font-weight:700;letter-spacing:.04em;white-space:nowrap}.brand span{color:var(--accent);font:italic 22px var(--serif);margin-right:8px}.nav-menu{display:flex;align-items:center;gap:clamp(14px,2.2vw,32px);margin-left:auto}.nav-menu a{font-size:14px;color:var(--muted);transition:color .2s}.nav-menu a:hover,.text-link:hover{color:var(--accent)}.nav-right{display:flex;align-items:center;gap:10px}.lang-toggle{border:1px solid var(--rule);background:transparent;color:var(--ink);padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer;border-radius:2px;line-height:1;transition:all .2s}.lang-toggle:hover{border-color:var(--accent);color:var(--accent);background:rgba(184,78,53,.06)}.nav-toggle{display:none;border:0;background:none;color:var(--ink);font-size:24px;padding:6px}.hero{padding:88px 0 104px}.hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);align-items:center;gap:64px}.kicker{font-size:14px;letter-spacing:.04em;color:var(--muted);margin:0 0 28px}.kicker strong{color:var(--accent);font-weight:600}.hero h1{font:500 clamp(56px,9.4vw,132px)/.93 var(--serif);letter-spacing:-.065em;margin:0;max-width:850px}.hero h1 em{color:var(--accent);font-weight:500}.hero-lead{font-size:19px;line-height:1.65;max-width:590px;margin:32px 0 28px}.hero-description{font-size:16px;line-height:1.7;color:var(--muted);max-width:650px;margin:18px 0}.hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:30px}.hero-stats p{margin:0;border-top:1px solid var(--rule);padding-top:8px;font-size:14px}.hero-stats strong{display:block;color:var(--accent);font-size:11px;letter-spacing:.06em}.hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;transition:background .2s,transform .2s}.button:hover{background:var(--accent);transform:translateY(-2px)}.text-link{font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:5px}.hero-art{position:relative;max-width:440px;justify-self:end;width:100%;padding:18px 0 0 24px}.hero-art::before{content:"";position:absolute;inset:0 24px 26px 0;border:1px solid var(--accent)}.hero-art svg{position:relative;width:100%;background:#E8E0D4}.art-caption{position:relative;margin:12px 0 0 20px;font-size:13px;color:var(--muted)}.projects{padding:100px 0 116px;border-top:1px solid var(--rule)}.section-intro{display:grid;grid-template-columns:1fr minmax(250px,390px);gap:50px;align-items:end;margin-bottom:58px}.section-intro h2,.about h2,.contact h2{font:500 clamp(40px,6.2vw,76px)/1.04 var(--serif);letter-spacing:-.045em;margin:0}.section-intro h2 em,.about h2 em,.contact h2 em{font-weight:500;color:var(--accent)}.section-intro p{margin:0;color:var(--muted);max-width:370px}.case-study{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,7vw,94px);align-items:center;padding:58px 0 70px;border-top:1px solid var(--rule)}.case-study:nth-of-type(odd) .case-visual{order:2}.case-study:nth-of-type(odd) .case-copy{order:1}.case-visual{min-width:0;position:relative}.mock-label{font-size:12px;color:var(--muted);margin:12px 0 0}.browser{background:#E9E3D8;border:1px solid var(--rule);padding:10px;box-shadow:0 15px 35px rgba(37,34,31,.08)}.browser-bar{display:flex;gap:5px;padding:4px 3px 12px;border-bottom:1px solid var(--rule)}.browser-bar i{width:7px;height:7px;background:#B7AEA1;border-radius:50%}.legal-ui{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;padding:18px 8px 8px}.legal-list{display:grid;gap:8px;align-content:start}.legal-list span{padding:10px 8px;background:rgba(255,255,255,.45);font-size:11px;color:var(--muted)}.legal-list span:first-child{border-left:2px solid var(--accent);color:var(--ink)}.chat{padding:13px;background:var(--paper);font-size:12px;line-height:1.5}.chat p{margin:0 0 10px}.chat .question{margin-left:20px;padding:8px;background:#E8E0D4}.citation{display:block;margin-top:9px;border-left:2px solid var(--accent);padding-left:8px;color:var(--accent);font-size:10px}.ocr-paper{padding:28px 14px;background:#E5DDD0}.id-card{position:relative;margin:auto;width:min(100%,340px);aspect-ratio:1.62;background:#F4F0E8;border:1px solid #C7BBAA;padding:18px;display:grid;grid-template-columns:82px 1fr;gap:14px;box-shadow:0 6px 18px rgba(37,34,31,.09)}.id-face{background:#D6C8B5;position:relative;overflow:hidden}.id-face::before{content:"";position:absolute;width:34px;height:42px;background:#B7A38B;border-radius:45% 45% 38% 38%;top:12px;left:24px}.id-face::after{content:"";position:absolute;width:60px;height:36px;background:#B7A38B;border-radius:50% 50% 0 0;bottom:-9px;left:11px}.id-lines{display:grid;align-content:start;gap:10px}.id-lines b{font-size:10px;line-height:1.25}.id-lines span{height:4px;background:#C9BFAF;width:75%}.id-lines span:nth-child(3){width:94%}.id-lines span:nth-child(4){width:63%}.box-mark{position:absolute;border:2px solid var(--accent);inset:38px 16px 14px 105px}.face-frame{background:#E7E0D5;padding:22px}.camera{aspect-ratio:1.42;max-width:530px;margin:auto;position:relative;background:#D5CABB;overflow:hidden;display:grid;place-items:center}.camera svg{width:100%;height:100%;position:absolute;inset:0}.scan-frame{position:absolute;width:39%;height:73%;border:2px solid var(--accent);border-radius:42% 42% 36% 36%;box-shadow:0 0 0 999px rgba(37,34,31,.08)}.scan-label{position:absolute;bottom:12px;right:12px;background:var(--paper);padding:5px 8px;font-size:10px}.case-copy{max-width:480px}.case-index{display:flex;align-items:center;gap:13px;font:italic 21px var(--serif);color:var(--accent);margin:0 0 14px}.case-index::after{content:"";width:36px;height:1px;background:var(--accent)}.case-copy h3{font:500 clamp(30px,3.2vw,42px)/1.13 var(--serif);letter-spacing:-.025em;margin:0 0 18px}.status{display:inline-block;font-size:13px;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:1px;margin-bottom:16px}.case-copy p{margin:0 0 15px}.case-copy p strong{font-weight:600}.case-meta{color:var(--muted);font-size:15px}.metric-note{font-size:14px;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px;margin:20px 0!important}.tech-line{font-size:14px;color:var(--muted);padding-top:15px;border-top:1px solid var(--rule)}.case-links{display:flex;gap:20px;margin-top:20px;font-size:14px;font-weight:600}.case-links a{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}.case-links a:hover{color:var(--accent)}.other-projects{margin-top:38px;border-top:1px solid var(--rule);padding-top:34px;display:grid;grid-template-columns:.65fr 1fr;gap:40px}.other-projects h3{font:500 30px var(--serif);margin:0}.other-projects p{margin:0;color:var(--muted)}.other-projects a{display:inline-block;margin-top:9px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.about{padding:112px 0;background:#EBE5DA}.about-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:80px}.about h2{max-width:390px}.about-copy{max-width:650px}.about-copy p{margin:0 0 18px}.about-note{font:italic 25px/1.4 var(--serif);color:var(--accent);margin-top:30px!important}.experience{padding:96px 0 100px}.experience-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:45px}.experience h2,.education h2,.skills h2{font:500 clamp(38px,5vw,60px)/1.1 var(--serif);letter-spacing:-.035em;margin:0}.experience-head p{max-width:340px;margin:0;color:var(--muted)}.timeline-row{display:grid;grid-template-columns:180px 1fr;gap:48px;padding:24px 0;border-top:1px solid var(--rule)}.timeline-row:last-child{border-bottom:1px solid var(--rule)}.timeline-row time{font-size:14px;color:var(--muted)}.timeline-row h3{font-size:19px;margin:0 0 4px}.timeline-row p{margin:0;color:var(--muted)}.timeline-row ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:15px}.timeline-row li{padding:3px 0}.case-copy .tech-line{line-height:1.65}.case-copy .case-meta{margin:0 0 8px}.other-projects p{margin:0 0 8px}.skills{padding:88px 0;border-top:1px solid var(--rule)}.skills-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:60px}.skills-copy{max-width:650px}.skills-copy p{margin:0 0 14px}.skills-copy strong{font-weight:600}.education{padding:76px 0 90px;background:#EBE5DA}.edu-row{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:20px}.edu-row h3{font:500 24px var(--serif);margin:0}.edu-row p{color:var(--muted);margin:3px 0 0}.edu-row span{color:var(--muted);font-size:14px}.certifications{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}.certifications h3{font:500 25px var(--serif);margin:0 0 12px}.cert-list{list-style:none;margin:0;padding:0;max-width:620px}.cert-list li{display:flex;justify-content:space-between;gap:18px;padding:6px 0;border-bottom:1px solid var(--rule)}.cert-list li:last-child{border-bottom:0}.cert-list strong{font-weight:600}.cert-list span{color:var(--muted);white-space:nowrap;font-size:15px}.contact{padding:110px 0 100px}.contact-inner{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end}.contact h2{max-width:720px}.contact-detail{max-width:720px;color:var(--muted);margin:20px 0 28px}.email-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.email{font:500 clamp(22px,4vw,38px) var(--serif);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:7px;overflow-wrap:anywhere}.copy-button{border:1px solid var(--rule);background:transparent;padding:9px 12px;color:var(--ink);cursor:pointer;font-size:14px}.copy-button:hover{border-color:var(--accent);color:var(--accent)}.social-links{display:flex;gap:18px;margin-top:24px;font-size:14px}.social-links a{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}.social-links a:hover{color:var(--accent)}.contact-mark{font:italic clamp(80px,14vw,180px)/.8 var(--serif);color:var(--accent);align-self:center}.footer{padding:18px 0;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}.footer .container{display:flex;justify-content:space-between;gap:16px}.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s var(--ease),transform .65s var(--ease)}.reveal.is-visible{opacity:1;transform:none}
-    @media(max-width:800px){:root{--page:min(100% - 40px,640px)}.hero-stats{grid-template-columns:1fr 1fr}.navigation{height:68px}.nav-menu{margin-left:0;display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:10px 20px 18px;border-bottom:1px solid var(--rule);flex-direction:column;align-items:stretch;gap:0}.nav-menu.open{display:flex}.nav-menu a{padding:11px 0;border-bottom:1px solid var(--rule)}.nav-toggle{display:block}.hero{padding:70px 0 80px}.hero-grid{grid-template-columns:1fr;gap:48px}.hero h1{font-size:clamp(58px,13vw,100px)}.hero-art{justify-self:start;min-width:0;max-width:480px}.section-intro{grid-template-columns:1fr;gap:18px}.case-study{grid-template-columns:1fr;gap:30px;padding:42px 0 52px}.case-study:nth-of-type(odd) .case-visual,.case-study:nth-of-type(odd) .case-copy{order:initial}.case-visual{max-width:600px}.case-copy{max-width:620px}.projects{padding:78px 0 86px}.about{padding:78px 0}.about-layout,.skills-layout{grid-template-columns:1fr;gap:28px}.about h2{max-width:600px}.experience-head{display:block}.experience-head p{margin-top:14px}.timeline-row{grid-template-columns:125px 1fr;gap:22px}.contact-inner{grid-template-columns:1fr}.contact-mark{display:none}}
-    @media(max-width:480px){:root{--page:calc(100% - 36px)}.hero-stats{grid-template-columns:1fr}body{font-size:16px}.brand{font-size:12px}.hero{padding-top:56px}.hero h1{font-size:clamp(56px,14vw,72px)}.hero-lead{font-size:17px}.hero-art{padding-left:13px}.section-intro h2,.about h2,.contact h2{font-size:44px}.legal-ui{grid-template-columns:.8fr 1.2fr;gap:7px;padding:12px 3px 3px}.legal-list span{font-size:9px;padding:8px 5px}.chat{padding:9px;font-size:10px}.id-card{padding:12px;grid-template-columns:66px 1fr;gap:10px}.id-face::before{left:18px}.id-face::after{left:4px}.box-mark{inset:30px 11px 11px 82px}.timeline-row{grid-template-columns:1fr;gap:4px}.other-projects{grid-template-columns:1fr;gap:12px}.edu-row{grid-template-columns:1fr;gap:5px}.footer .container{display:block}.footer p{margin:4px 0}}
-    @media(max-width:360px){:root{--page:calc(100% - 32px)}.hero h1{font-size:54px}.hero-actions{align-items:flex-start;gap:17px}.email{font-size:21px}.contact-mark{display:none}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    // Runs before first paint: saved choice first, then browser language, English otherwise.
+    (() => {
+      let lang = null;
+      try { lang = localStorage.getItem('portfolio_lang'); } catch { /* storage blocked */ }
+      if (lang !== 'en' && lang !== 'vi') lang = navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script src="assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Pham Ngoc Tho", "alternateName": "Phạm Ngọc Thọ", "jobTitle": "Fullstack AI Engineer", "url": "https://portfolio-phamtho.vercel.app/", "email": "mailto:phamtho034ls@gmail.com", "sameAs": ["https://github.com/phamtho034ls", "https://www.linkedin.com/in/tho-pham-b566552b6/"], "worksFor": {"@type": "Organization", "name": "JVB Viet Nam"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Thang Long University"}, "knowsAbout": ["Retrieval-Augmented Generation", "Large Language Models", "OCR", "Computer Vision", "FastAPI", "React"], "address": {"@type": "PostalAddress", "addressLocality": "Ninh Binh", "addressCountry": "VN"}}</script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip_link">Bỏ qua điều hướng</a>
+  <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="vi">Bỏ qua điều hướng</span></a>
   <header class="site-header">
-    <nav class="container navigation" aria-label="Điều hướng chính">
-      <a class="brand" href="#home"><span aria-hidden="true">§</span> PHẠM NGỌC THỌ</a>
+    <nav class="container navigation" aria-label="Main" data-label-vi="Điều hướng chính">
+      <a class="brand" href="#home"><span lang="en">Pham Ngoc Tho</span><span lang="vi">Phạm Ngọc Thọ</span></a>
       <div class="nav-menu" id="nav-menu">
-        <a data-i18n="nav_about" href="#about">Giới thiệu</a><a data-i18n="nav_skills" href="#skills">Kỹ năng</a><a data-i18n="nav_projects" href="#projects">Dự án</a><a data-i18n="nav_experience" href="#experience">Kinh nghiệm</a><a data-i18n="nav_education" href="#education">Học vấn</a><a data-i18n="nav_contact" href="#contact">Liên hệ</a><a href="https://github.com/phamtho034ls" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="#about"><span lang="en">About</span><span lang="vi">Giới thiệu</span></a>
+        <a href="#skills"><span lang="en">Expertise</span><span lang="vi">Chuyên môn</span></a>
+        <a href="#projects"><span lang="en">Projects</span><span lang="vi">Dự án</span></a>
+        <a href="#experience"><span lang="en">Experience</span><span lang="vi">Kinh nghiệm</span></a>
+        <a href="#education"><span lang="en">Education</span><span lang="vi">Học vấn</span></a>
+        <a href="#contact"><span lang="en">Contact</span><span lang="vi">Liên hệ</span></a>
       </div>
       <div class="nav-right">
-        <button class="lang-toggle" type="button" aria-label="Switch to English" title="Switch to English"><span class="lang-text">EN</span></button>
-        <button class="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <button class="lang-toggle" type="button" lang="vi-VN">Tiếng Việt</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
       </div>
     </nav>
   </header>
   <main id="main">
+
     <section class="hero" id="home">
       <div class="container hero-grid">
-        <div class="reveal">
-          <p class="kicker"><strong>AI Engineer</strong> · Applied AI · RAG/LLM · Document AI · Computer Vision</p>
-          <h1>PHẠM NGỌC<br><em>THỌ</em></h1>
-          <p class="hero-lead" data-i18n="hero_lead">Xây dựng hệ thống AI từ dữ liệu thô đến sản phẩm vận hành được — đúng ngữ cảnh, đủ nhanh, có thể kiểm tra.</p>
-          <p class="hero-description" data-i18n="hero_desc">Tôi là AI Engineer tại VDCD Ninh Bình, tập trung xây dựng hệ thống AI end-to-end: RAG/LLM, AI Agents, OCR/Document AI và Computer Vision. Quan tâm đến toàn bộ hệ thống — retrieval quality, latency, validation, bảo mật — không chỉ chất lượng model.</p>
-          <div class="hero-actions"><a class="button" href="#projects" data-i18n="hero_btn_projects">Xem dự án <span aria-hidden="true">↓</span></a><a class="text-link" href="https://github.com/phamtho034ls" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="text-link" href="#contact" data-i18n="hero_btn_contact">Liên hệ →</a></div>
-          <div class="hero-stats" aria-label="Lĩnh vực và công nghệ chính"><p><strong>FOCUS</strong>RAG &amp; AI Agents</p><p><strong>DOCUMENT AI</strong>OCR &amp; Structured Extraction</p><p><strong>VISION</strong>Computer Vision</p><p><strong>STACK</strong>Python · FastAPI · PostgreSQL · Qdrant</p></div>
+        <div>
+          <h1><span lang="en">Pham Ngoc Tho</span><span lang="vi">Phạm Ngọc Thọ</span> <span class="role">Fullstack AI Engineer</span></h1>
+          <p lang="en" class="lede">I build AI systems that verify their own results before people rely on them, from models and data to APIs and interfaces.</p>
+<p lang="vi" class="lede">Tôi xây dựng hệ thống AI biết tự kiểm chứng kết quả trước khi đến tay người dùng, từ mô hình, dữ liệu đến API và giao diện.</p>
+          <p lang="en" class="muted">Fullstack AI Engineer at JVB Viet Nam, Ninh Binh branch, from December 2026. I have built systems for legal question answering, Vietnamese document OCR, and face recognition.</p>
+<p lang="vi" class="muted">Fullstack AI Engineer tại JVB Việt Nam, chi nhánh Ninh Bình, từ tháng 12/2026. Tôi đã xây dựng các hệ thống hỏi đáp pháp luật, OCR tài liệu tiếng Việt và nhận diện khuôn mặt.</p>
+          <div class="actions">
+            <a class="button" href="#projects"><span lang="en">View projects</span><span lang="vi">Xem dự án</span></a>
+            <a class="button quiet" href="#contact"><span lang="en">Contact me</span><span lang="vi">Liên hệ</span></a>
+          </div>
+          <p class="inline-links"><a href="https://github.com/phamtho034ls" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/tho-pham-b566552b6/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
         </div>
-        <figure class="hero-art reveal">
-          <svg viewBox="0 0 460 430" role="img" aria-labelledby="hero-svg-title hero-svg-desc"><title id="hero-svg-title" data-i18n="svg_title">Minh hoạ hệ thống AI khai thác tri thức từ văn bản</title><desc id="hero-svg-desc" data-i18n="svg_desc">Văn bản được xử lý thành thông tin có cấu trúc và câu trả lời có căn cứ.</desc><rect width="460" height="430" fill="#E8E0D4"/><path d="M70 58h218l54 54v257H70z" fill="#F4F0E8" stroke="#25221F" stroke-width="1.5"/><path d="M288 58v55h54" fill="none" stroke="#25221F" stroke-width="1.5"/><text x="100" y="110" font-family="Georgia,serif" font-size="42" fill="#B84E35">§</text><text x="151" y="92" font-family="Arial,sans-serif" font-size="11" fill="#625D55" data-i18n="svg_txt_raw">VĂN BẢN &amp; DỮ LIỆU</text><path d="M100 140h208M100 154h188M100 168h205M100 196h184M100 210h204M100 224h163" stroke="#BEB5A8" stroke-width="4"/><rect x="95" y="188" width="178" height="47" fill="none" stroke="#B84E35" stroke-width="2"/><path d="M286 267h105M286 282h82M286 297h96" stroke="#BEB5A8" stroke-width="4"/><rect x="188" y="278" width="212" height="111" fill="#25221F"/><text x="207" y="306" font-family="Arial,sans-serif" font-size="11" fill="#F4F0E8" data-i18n="svg_txt_grounded">THÔNG TIN CÓ CĂN CỨ</text><path d="M207 324h165M207 338h157M207 352h136" stroke="#D8D0C4" stroke-width="4"/><path d="M207 374h117" stroke="#B84E35" stroke-width="3"/><path d="M273 229c13 7 18 17 18 32" fill="none" stroke="#B84E35" stroke-width="2"/><path d="m284 254 8 8 5-10" fill="none" stroke="#B84E35" stroke-width="2"/></svg>
-          <figcaption class="art-caption" data-i18n="hero_caption">Từ dữ liệu đầu vào đến thông tin có thể sử dụng</figcaption>
-        </figure>
+        <section class="trace" aria-labelledby="trace-title">
+          <h2 id="trace-title"><span lang="en">How my AI systems handle a request</span><span lang="vi">Hệ thống AI của tôi xử&nbsp;lý yêu&nbsp;cầu như thế nào</span></h2>
+          <p lang="en">The shared path behind my question answering, document OCR, and face recognition projects. Select a step.</p>
+<p lang="vi">Luồng chung của các dự án hỏi đáp, OCR tài liệu và nhận diện khuôn mặt. Chọn một bước để xem.</p>
+          <div class="trace-steps">
+            <details name="trace"><summary><b><span lang="en">Receive the input</span><span lang="vi">Nhận dữ liệu đầu vào</span></b><span class="tech"><span lang="en">text, scans, video</span><span lang="vi">văn bản, ảnh quét, video</span></span></summary><p lang="en">A typed question, a scanned document, or a face photo reaches the system through its API.</p>
+<p lang="vi">Câu hỏi, tài liệu quét hoặc ảnh khuôn mặt được gửi vào hệ thống qua API.</p></details>
+            <details name="trace" class="gate"><summary><b><span lang="en">Is the input usable?</span><span lang="vi">Đầu vào có hợp lệ không?</span></b><span class="tech"><span lang="en">stop early</span><span lang="vi">dừng sớm</span></span></summary><p lang="en">An off-topic question stops here. A face photo that is blurred, too small, or off-center is rejected with a reason.</p>
+<p lang="vi">Câu hỏi ngoài phạm vi dừng tại đây. Ảnh khuôn mặt mờ, quá nhỏ hoặc lệch tâm bị từ chối kèm lý do.</p></details>
+            <details name="trace"><summary><b><span lang="en">Prepare the data</span><span lang="vi">Chuẩn bị dữ liệu</span></b><span class="tech"><span lang="en">query rewriting, OpenCV</span><span lang="vi">viết lại câu hỏi, OpenCV</span></span></summary><p lang="en">Rewrites the question for search, cleans up the document image, or aligns the face.</p>
+<p lang="vi">Viết lại câu hỏi để tìm kiếm, làm sạch ảnh tài liệu hoặc căn chỉnh khuôn mặt.</p></details>
+            <details name="trace"><summary><b><span lang="en">Retrieve or recognize</span><span lang="vi">Truy xuất hoặc nhận dạng</span></b><span class="tech">RAG, OCR, ArcFace</span></summary><p lang="en">Combines vector and full-text search, reads Vietnamese text, or turns a face into an embedding.</p>
+<p lang="vi">Kết hợp tìm kiếm vector và full-text, nhận dạng chữ tiếng Việt hoặc chuyển khuôn mặt thành embedding.</p></details>
+            <details name="trace"><summary><b><span lang="en">Build the result</span><span lang="vi">Tạo kết quả</span></b><span class="tech"><span lang="en">LLM, parsing, matching</span><span lang="vi">LLM, bóc tách, so khớp</span></span></summary><p lang="en">Ranks the evidence and drafts an answer, maps text to named fields, or scores the face against the enrolled person.</p>
+<p lang="vi">Xếp hạng bằng chứng rồi soạn câu trả lời, gán nội dung vào từng trường dữ liệu hoặc so khớp khuôn mặt với người đã đăng ký.</p></details>
+            <details name="trace" open class="gate"><summary><b><span lang="en">Is the result correct?</span><span lang="vi">Kết quả có đúng không?</span></b><span class="tech"><span lang="en">validate</span><span lang="vi">kiểm chứng</span></span></summary><p lang="en">Looks for missing content and fabricated citations, checks every extracted field, and compares the match score with a threshold.</p>
+<p lang="vi">Phát hiện nội dung thiếu và trích dẫn không có thật, kiểm tra từng trường đã bóc tách, so sánh điểm khớp với ngưỡng.</p></details>
+            <details name="trace" class="gate"><summary><b><span lang="en">If not, what happens next?</span><span lang="vi">Nếu chưa đúng thì sao?</span></b><span class="tech"><span lang="en">retry, fall back, reject</span><span lang="vi">thử lại, dự phòng, từ chối</span></span></summary><p lang="en">An answer is regenerated or replaced by a safe fallback. A face that does not match, or is already enrolled, is rejected.</p>
+<p lang="vi">Câu trả lời được sinh lại hoặc thay bằng phương án dự phòng. Khuôn mặt không khớp hoặc đã đăng ký sẽ bị từ chối.</p></details>
+            <details name="trace"><summary><b><span lang="en">Deliver the result</span><span lang="vi">Trả kết quả</span></b><span class="tech"><span lang="en">sources, fields, reasons</span><span lang="vi">nguồn, dữ liệu, lý do</span></span></summary><p lang="en">Answers carry their sources, documents become exportable data, and each check-in comes with a clear reason.</p>
+<p lang="vi">Câu trả lời kèm nguồn, tài liệu trở thành dữ liệu có thể xuất, mỗi lượt chấm công có lý do rõ ràng.</p></details>
+          </div>
+          <ul class="legend"><li><i aria-hidden="true"></i><span lang="en">Processing step</span><span lang="vi">Bước xử lý</span></li><li class="g"><i aria-hidden="true"></i><span lang="en">Gate: can reject or redo</span><span lang="vi">Cổng kiểm tra: có thể từ chối hoặc làm lại</span></li></ul>
+        </section>
       </div>
     </section>
 
-    <section class="projects" id="projects">
+    <section class="section tint" id="about">
+      <div class="container two">
+        <h2><span lang="en">About me</span><span lang="vi">Giới thiệu</span></h2>
+        <div class="prose">
+          <p lang="en">I studied Artificial Intelligence at Thang Long University and worked as an AI Engineer at VDCD Ninh Binh. From December 2026, I am a Fullstack AI Engineer at JVB Viet Nam. My projects start with real problems: an official looking for the right clause, a clerk retyping land records, or a company tracking attendance.</p>
+<p lang="vi">Tôi học ngành Trí tuệ nhân tạo tại Đại học Thăng Long và từng là AI Engineer tại VDCD Ninh Bình. Từ tháng 12/2026, tôi là Fullstack AI Engineer tại JVB Việt Nam. Các dự án của tôi bắt đầu từ bài toán thực tế: cán bộ cần tìm đúng điều khoản, nhân viên phải nhập lại hồ sơ đất đai, doanh nghiệp cần chấm công.</p>
+          <p lang="en">I work across the whole system. I design the data model, build retrieval and inference, write the API, and develop the React interface. Most of my effort goes into handling the cases where the model is wrong.</p>
+<p lang="vi">Tôi làm việc trên toàn hệ thống: thiết kế mô hình dữ liệu, xây dựng phần truy xuất và suy luận, viết API và phát triển giao diện React. Phần lớn công sức được dành cho việc xử lý các trường hợp mô hình trả kết quả sai.</p>
+          <p lang="en">I also teach programming and robotics, which has made me better at reviewing code and explaining decisions. My goal is to become an AI Tech Lead, responsible for both the system architecture and the team that builds it.</p>
+<p lang="vi">Tôi cũng dạy lập trình và Robotics, nhờ đó review code và trình bày các quyết định kỹ thuật tốt hơn. Mục tiêu của tôi là trở thành AI Tech Lead, chịu trách nhiệm về cả kiến trúc hệ thống lẫn đội ngũ phát triển.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
       <div class="container">
-        <div class="section-intro reveal"><h2 data-i18n="projects_title">Dự án AI<br><em>tiêu biểu.</em></h2><p data-i18n="projects_subtitle">Một số hệ thống AI tôi đã trực tiếp xây dựng và phát triển, từ RAG/LLM đến Document AI và Computer Vision.</p></div>
-
-        <article class="case-study" id="government-ai-copilot">
-          <figure class="case-visual reveal"><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="legal-ui"><div class="legal-list"><span data-i18n="proj1_tab1">Văn bản liên quan</span><span>Semantic search</span><span>Full-text search</span><span data-i18n="proj1_tab4">Điều khoản truy xuất</span></div><div class="chat"><p class="question" data-i18n="proj1_chat_q">Tra cứu nội dung văn bản</p><p data-i18n="proj1_chat_a">Câu trả lời dựa trên các đoạn văn bản đã được truy xuất và kiểm tra.</p><span class="citation" data-i18n="proj1_chat_cite">§ Trích dẫn văn bản liên quan</span></div></div></div><figcaption class="mock-label" data-i18n="proj1_mockup_label">Mô phỏng luồng tra cứu và trích dẫn</figcaption></figure>
-          <div class="case-copy reveal"><p class="case-index">01</p><span class="status">Applied AI System</span><p class="case-meta">RAG / LLM / LEGAL AI</p><h3 data-i18n="proj1_title">Government AI Copilot — Trợ lý tra cứu pháp luật</h3><p data-i18n="proj1_desc1">Hệ thống RAG tra cứu văn bản pháp luật Việt Nam — tìm đúng văn bản, đúng điều khoản, trả lời có căn cứ rõ ràng.</p><p data-i18n="proj1_desc2">Pipeline kết hợp semantic search + full-text search, hợp nhất bằng RRF và reranking, xử lý truy vấn với query rewriting và routing. Quản lý hội thoại đa lượt, cache và validation để giảm thiểu hallucination.</p><p class="tech-line" data-i18n="proj1_tech"><strong>Công nghệ:</strong> Python · FastAPI · PostgreSQL · Qdrant · Redis · React · Sentence Transformers · OpenAI API</p><p class="tech-line" data-i18n="proj1_caps"><strong>Kỹ thuật:</strong> Hybrid Retrieval · RRF · Reranking · Query Rewriting · Query Routing · AI Agent · Answer Validation · Legal Citation</p><div class="case-links"><a href="https://github.com/phamtho034ls/RAGCHATBOTV2" target="_blank" rel="noopener noreferrer" data-i18n="proj_details">Chi tiết</a><a href="https://github.com/phamtho034ls/RAGCHATBOTV2" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-        </article>
-
-        <article class="case-study" id="ocr-v3">
-          <figure class="case-visual reveal"><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="ocr-paper"><div class="id-card" aria-label="Minh hoạ tài liệu với vùng dữ liệu được nhận diện"><div class="id-face"></div><div class="id-lines"><b data-i18n="proj2_mockup_t1">TÀI LIỆU TIẾNG VIỆT</b><span></span><span></span><span></span><b data-i18n="proj2_mockup_t2">DỮ LIỆU CÓ CẤU TRÚC</b></div><div class="box-mark"></div></div></div></div><figcaption class="mock-label" data-i18n="proj2_mockup_label">Mô phỏng nhận diện và trích xuất dữ liệu</figcaption></figure>
-          <div class="case-copy reveal"><p class="case-index">02</p><span class="status">Private Project</span><p class="case-meta">OCR / DOCUMENT AI</p><h3 data-i18n="proj2_title">OCR_V3 — Vietnamese Document Intelligence</h3><p data-i18n="proj2_desc1">Hệ thống OCR và Document Intelligence số hóa tài liệu tiếng Việt: CCCD, hồ sơ nhà đất, PDF và các biểu mẫu cần trích xuất dữ liệu có cấu trúc.</p><p data-i18n="proj2_desc2">Pipeline đầy đủ từ upload → image preprocessing → OCR → parsing → validation → export kết quả. Tích hợp authentication, phân quyền và quản lý trạng thái job xử lý.</p><p class="tech-line" data-i18n="proj2_tech"><strong>Công nghệ:</strong> Python · FastAPI · PostgreSQL · React · OpenCV · Docker</p><p class="tech-line" data-i18n="proj2_caps"><strong>Kỹ thuật:</strong> Vietnamese OCR · CCCD Processing · PDF Processing · Structured Extraction · Data Validation · Job Management · Authentication · Export Pipeline</p></div>
-        </article>
-
-        <article class="case-study" id="face-ai">
-          <figure class="case-visual reveal"><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="face-frame"><div class="camera"><svg viewBox="0 0 520 300" role="img" aria-labelledby="face-title"><title id="face-title">Minh hoạ khung camera nhận diện khuôn mặt</title><rect width="520" height="300" fill="#D4CABC"/><circle cx="260" cy="115" r="54" fill="#B9A993"/><path d="M152 300c9-75 45-111 108-111s99 36 108 111" fill="#B9A993"/><path d="M228 115h10m44 0h10M244 146q16 12 32 0" fill="none" stroke="#625D55" stroke-width="4" stroke-linecap="round"/></svg><span class="scan-frame" aria-hidden="true"></span><span class="scan-label">Face aligned · liveness check</span></div></div></div><figcaption class="mock-label" data-i18n="proj3_mockup_label">Mô phỏng luồng enrollment và xác thực</figcaption></figure>
-          <div class="case-copy reveal"><p class="case-index">03</p><span class="status">Applied AI System</span><p class="case-meta">COMPUTER VISION / BIOMETRICS</p><h3 data-i18n="proj3_title">Face AI — Face Enrollment &amp; Verification</h3><p data-i18n="proj3_desc1">Microservice nhận diện và xác thực khuôn mặt cho luồng đăng ký người dùng và chấm công.</p><p data-i18n="proj3_desc2">Hỗ trợ enrollment qua video đa góc, face detection + alignment + embedding, xác thực 1:1, liveness detection và chống trùng khuôn mặt. Tối ưu inference trên CPU, sẵn sàng tích hợp với hệ thống HRM.</p><p class="tech-line" data-i18n="proj3_tech"><strong>Công nghệ:</strong> Python · FastAPI · OpenCV · ONNX Runtime · YuNet · ArcFace · MiniFASNet</p><p class="tech-line" data-i18n="proj3_caps"><strong>Kỹ thuật:</strong> Video Enrollment · Face Detection · Face Alignment · Face Embedding · 1:1 Verification · Liveness Detection · Anti-Duplicate · RAM Vector Cache · CPU Inference</p><div class="case-links"><a href="https://github.com/phamtho034ls/FaceId" target="_blank" rel="noopener noreferrer" data-i18n="proj_details">Chi tiết</a><a href="https://github.com/phamtho034ls/FaceId" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-        </article>
-
-        <div class="other-projects reveal"><h3 data-i18n="other_projects_title">Dự án khác</h3><div><p class="case-meta">RAG / NLP / EDUCATION · <span class="status">Personal Project</span></p><p><strong>Japanese Study RAG Chatbot</strong></p><p data-i18n="other_proj_desc">Chatbot RAG tra cứu tài liệu học tiếng Nhật (PDF/DOCX). Tự động ingest tài liệu, tạo embedding và semantic retrieval để tìm đúng đoạn liên quan trước khi sinh câu trả lời.</p><p class="tech-line" data-i18n="other_proj_tech"><strong>Công nghệ:</strong> Python · Sentence Transformers · FAISS · ChromaDB · PyMuPDF · Tesseract OCR · Streamlit</p><p class="tech-line" data-i18n="other_proj_caps"><strong>Kỹ thuật:</strong> PDF/DOCX Ingestion · OCR · Semantic Search · Vector Retrieval · Japanese Document QA</p><a href="https://github.com/phamtho034ls/ChatBotJPN" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+        <div class="section-head"><h2><span lang="en">Technical expertise</span><span lang="vi">Chuyên môn kỹ thuật</span></h2><p lang="en">What I use each area for, and the tools I have applied in real projects.</p>
+<p lang="vi">Mục đích sử dụng của từng mảng và những công cụ tôi đã áp dụng trong dự án thực tế.</p></div>
+        <div class="expertise">
+          <div><h3><span lang="en">LLM and AI agents</span><span lang="vi">LLM và AI agent</span></h3><p><span lang="en">Answering questions from a document collection with verifiable citations, and routing each request to retrieval, drafting, extraction, or summarization.</span><span lang="vi">Trả lời câu hỏi từ kho tài liệu kèm trích dẫn kiểm chứng được, và định tuyến từng yêu cầu tới truy xuất, soạn thảo, trích xuất hoặc tóm tắt.</span></p><ul class="tags"><li>RAG</li><li>Hybrid retrieval</li><li>Reciprocal rank fusion</li><li>Reranking</li><li>Query rewriting</li><li>Answer validation</li><li>Intent routing</li><li style="--c:#10a37f">OpenAI API</li></ul></div>
+          <div><h3><span lang="en">AI and machine learning</span><span lang="vi">AI và học máy</span></h3><p><span lang="en">Embedding Vietnamese text, classifying intent, and running models efficiently on CPUs.</span><span lang="vi">Tạo embedding tiếng Việt, phân loại ý định và chạy mô hình hiệu quả trên CPU.</span></p><ul class="tags"><li style="--c:#ee4c2c">PyTorch</li><li style="--c:#ffb000">Hugging Face Transformers</li><li style="--c:#ffb000">Sentence Transformers</li><li>PhoBERT</li><li style="--c:#005ced">ONNX Runtime</li><li>INT8 models</li></ul></div>
+          <div><h3><span lang="en">Computer vision and OCR</span><span lang="vi">Thị giác máy tính và OCR</span></h3><p><span lang="en">Turning scans into validated data, verifying identity from a face, and counting people in video.</span><span lang="vi">Chuyển ảnh quét thành dữ liệu đã kiểm tra, xác thực danh tính qua khuôn mặt và đếm người trong video.</span></p><ul class="tags"><li style="--c:#5c3ee8">OpenCV</li><li style="--c:#2932e1">PaddleOCR</li><li style="--c:#4d6bfe">DeepSeek-OCR</li><li>ArcFace</li><li>YuNet</li><li style="--c:#042aff">YOLO</li><li>RT-DETR</li><li>ByteTrack</li></ul></div>
+          <div><h3><span lang="en">Backend engineering</span><span lang="vi">Kỹ thuật backend</span></h3><p><span lang="en">Async APIs that stay responsive while inference runs, with typed schemas, migrations, and streaming.</span><span lang="vi">API bất đồng bộ vẫn phản hồi trong lúc mô hình suy luận, có schema chặt chẽ, migration và streaming.</span></p><ul class="tags"><li style="--c:#3776ab">Python</li><li style="--c:#009688">FastAPI</li><li style="--c:#e92063">Pydantic</li><li style="--c:#d71f00">SQLAlchemy</li><li>Alembic</li><li>WebSocket</li><li style="--c:#e76f00">Java</li><li style="--c:#6db33f">Spring Boot</li></ul></div>
+          <div><h3><span lang="en">Frontend engineering</span><span lang="vi">Kỹ thuật frontend</span></h3><p><span lang="en">Interfaces that show sources, confidence, and processing state, not just the final result.</span><span lang="vi">Giao diện hiển thị nguồn, độ tin cậy và trạng thái xử lý, không chỉ kết quả cuối cùng.</span></p><ul class="tags"><li style="--c:#61dafb">React</li><li style="--c:#3178c6">TypeScript</li><li style="--c:#f7df1e">JavaScript</li><li style="--c:#646cff">Vite</li><li style="--c:#06b6d4">Tailwind CSS</li><li style="--c:#e34f26">HTML</li><li style="--c:#663399">CSS</li></ul></div>
+          <div><h3><span lang="en">Data and infrastructure</span><span lang="vi">Dữ liệu và hạ tầng</span></h3><p><span lang="en">Storing relational, vector, and cached data side by side, and packaging services to run in different environments.</span><span lang="vi">Lưu song song dữ liệu quan hệ, vector và cache, đóng gói dịch vụ để chạy ở nhiều môi trường.</span></p><ul class="tags"><li style="--c:#4169e1">PostgreSQL</li><li style="--c:#dc244c">Qdrant</li><li style="--c:#ff4438">Redis</li><li style="--c:#0467df">FAISS</li><li style="--c:#4479a1">MySQL</li><li style="--c:#2496ed">Docker</li><li style="--c:#fcc624">Linux</li><li style="--c:#009639">Nginx</li><li style="--c:#f05032">Git</li></ul></div>
+        </div>
+        <p class="familiar"><b><span lang="en">Familiar with:</span><span lang="vi">Đã tìm hiểu:</span></b> <span lang="en">.NET 8, MongoDB, and LLM function calling.</span><span lang="vi">.NET 8, MongoDB và LLM function calling.</span></p>
       </div>
     </section>
 
-    <section class="about" id="about"><div class="container about-layout"><h2 class="reveal" data-i18n="about_title">Xây dựng AI để<br><em>giải quyết bài toán thực tế.</em></h2><div class="about-copy reveal"><p data-i18n="about_p1">Tôi biến mô hình AI thành hệ thống vận hành được — từ dữ liệu, embeddings, retrieval đến API, database và giao diện. Không dừng ở thử nghiệm mô hình, tôi quan tâm đến retrieval quality, latency, caching, validation, security và khả năng vận hành của toàn hệ thống.</p><p data-i18n="about_p2">Các dự án tập trung vào Retrieval-Augmented Generation, AI Agents, OCR/Document AI và Computer Vision.</p><p class="about-note" data-i18n="about_note">Đúng dữ liệu. Đúng ngữ cảnh. Có thể vận hành.</p></div></div></section>
+    <section class="section tint" id="projects">
+      <div class="container">
+        <div class="section-head"><h2><span lang="en">Featured projects</span><span lang="vi">Dự án tiêu biểu</span></h2><p lang="en">Each diagram follows the project's actual code or pipeline. The case studies cover key decisions, trade-offs, and known limits.</p>
+<p lang="vi">Mỗi sơ đồ bám sát mã nguồn hoặc pipeline của dự án. Trang chi tiết trình bày các quyết định chính, sự đánh đổi và giới hạn đã biết.</p></div>
+        <article class="project" id="government-ai-copilot">
+          <div>
+            <h3><span lang="en">Government AI Copilot</span><span lang="vi">Government AI Copilot</span></h3>
+            <p class="kind"><span lang="en">Legal question answering for commune officials</span><span lang="vi">Hỏi đáp pháp luật cho cán bộ cấp xã</span></p>
+            <dl><dt><span lang="en">Problem</span><span lang="vi">Bài toán</span></dt><dd><span lang="en">Commune officials need the exact article and clause behind an answer. A fluent answer with a wrong citation is worse than no answer.</span><span lang="vi">Cán bộ xã cần đúng Điều, đúng Khoản làm căn cứ. Câu trả lời trôi chảy nhưng trích dẫn sai còn tệ hơn là không trả lời.</span></dd><dt><span lang="en">Solution</span><span lang="vi">Giải pháp</span></dt><dd><span lang="en">Hybrid retrieval at the clause level, followed by completeness and citation checks before the answer is shown.</span><span lang="vi">Truy xuất lai ở cấp Khoản, sau đó kiểm tra tính đầy đủ và tính xác thực của trích dẫn trước khi hiển thị.</span></dd></dl>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Qdrant</li><li>Redis</li><li>PhoBERT</li><li>OpenAI API</li><li>React</li></ul>
+            <p class="inline-links"><a href="projects/government-ai-copilot.html"><span lang="en">Read the case study</span><span lang="vi">Xem chi tiết dự án</span><span class="vh"> Government AI Copilot</span></a> <a href="https://github.com/phamtho034ls/RAGCHATBOTV2" target="_blank" rel="noopener noreferrer"><span lang="en">Source on GitHub</span><span lang="vi">Mã nguồn trên GitHub</span><span class="vh"> Government AI Copilot</span></a></p>
+          </div>
+          <figure class="diagram">
+  <div class="scroll" tabindex="0" role="group" aria-label="Architecture diagram, scrolls sideways on small screens" data-label-vi="Sơ đồ kiến trúc, cuộn ngang trên màn hình nhỏ"><svg viewBox="0 0 674 452" role="img" aria-label="Government AI Copilot architecture: a question passes through FastAPI, query understanding, and a scope gate, then hybrid retrieval over Qdrant and PostgreSQL, rank fusion and reranking, the language model, and a grounding gate before the cited answer returns to the React chat. Uploaded documents are parsed into articles and clauses, embedded, and written to PostgreSQL and Qdrant." data-label-vi="Kiến trúc Government AI Copilot: câu hỏi đi qua FastAPI, bước hiểu câu hỏi và cổng phạm vi, rồi truy xuất lai trên Qdrant và PostgreSQL, hợp nhất và xếp hạng lại, mô hình ngôn ngữ, và cổng kiểm chứng trước khi câu trả lời có trích dẫn được trả về giao diện React. Văn bản tải lên được tách theo Điều, Khoản, tạo embedding và ghi vào PostgreSQL, Qdrant."><path class="e" d="M150 52L184 52"/><path class="ah" d="M184 52l-8 -4.5v9z"/><path class="e" d="M320 52L354 52"/><path class="ah" d="M354 52l-8 -4.5v9z"/><path class="e" d="M490 52L524 52"/><path class="ah" d="M524 52l-8 -4.5v9z"/><path class="e" d="M592 82L592 136"/><path class="ah" d="M592 136l-4.5 -8h9z"/><path class="e" d="M524 166L490 166"/><path class="ah" d="M490 166l8 -4.5v9z"/><path class="e" d="M354 166L320 166"/><path class="ah" d="M320 166l8 -4.5v9z"/><path class="e" d="M184 166L150 166"/><path class="ah" d="M150 166l8 -4.5v9z"/><path class="e" d="M82 136L82 82"/><path class="ah" d="M82 82l-4.5 8h9z"/><path class="e" d="M82 196L82 260"/><path class="ah" d="M82 260l-4.5 -8h9z"/><path class="e" d="M592 196L592 260"/><path class="ah" d="M592 260l-4.5 -8h9z"/><path class="e" d="M548 196L548 228L422 228L422 260"/><path class="ah" d="M422 260l-4.5 -8h9z"/><path class="e" d="M150 404L184 404"/><path class="ah" d="M184 404l-8 -4.5v9z"/><path class="e" d="M320 404L354 404"/><path class="ah" d="M354 404l-8 -4.5v9z"/><path class="e" d="M422 374L422 320"/><path class="ah" d="M422 320l-4.5 8h9z"/><path class="e" d="M490 404L592 404L592 320"/><path class="ah" d="M592 320l-4.5 8h9z"/><rect class="n" x="14" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="50">React chat</text><text lang="vi" class="t" x="26" y="50">Chat React</text><text lang="en" class="s" x="26" y="68">question, sources</text><text lang="vi" class="s" x="26" y="68">câu hỏi, nguồn</text><rect class="n" x="184" y="22" width="136" height="60" rx="8"/><text class="t" x="196" y="50">FastAPI</text><text class="s" x="196" y="68">/api/chat/stream</text><rect class="n" x="354" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="50">Query analysis</text><text lang="vi" class="t" x="366" y="50">Hiểu câu hỏi</text><text lang="en" class="s" x="366" y="68">intent, domain</text><text lang="vi" class="s" x="366" y="68">ý định, lĩnh vực</text><rect class="g" x="524" y="22" width="136" height="60" rx="8"/><rect class="gt" x="642" y="17" width="10" height="10" transform="rotate(45 647 22)"/><text lang="en" class="t gt" x="536" y="50">Scope gate</text><text lang="vi" class="t gt" x="536" y="50">Cổng phạm vi</text><text lang="en" class="s" x="536" y="68">in scope?</text><text lang="vi" class="s" x="536" y="68">đúng phạm vi?</text><rect class="n" x="524" y="136" width="136" height="60" rx="8"/><text lang="en" class="t" x="536" y="164">Hybrid retrieval</text><text lang="vi" class="t" x="536" y="164">Truy xuất lai</text><text class="s" x="536" y="182">vector + full-text</text><rect class="n" x="354" y="136" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="164">Fuse, rerank</text><text lang="vi" class="t" x="366" y="164">Gộp, xếp hạng</text><text class="s" x="366" y="182">RRF, BGE v2-m3</text><rect class="n" x="184" y="136" width="136" height="60" rx="8"/><text lang="en" class="t" x="196" y="164">LLM answer</text><text lang="vi" class="t" x="196" y="164">LLM trả lời</text><text class="s" x="196" y="182">OpenAI API</text><rect class="g" x="14" y="136" width="136" height="60" rx="8"/><rect class="gt" x="132" y="131" width="10" height="10" transform="rotate(45 137 136)"/><text lang="en" class="t gt" x="26" y="164">Grounding gate</text><text lang="vi" class="t gt" x="26" y="164">Cổng căn cứ</text><text lang="en" class="s" x="26" y="182">complete, cited</text><text lang="vi" class="s" x="26" y="182">đầy đủ, có nguồn</text><rect class="st" x="14" y="260" width="136" height="60" rx="4"/><path class="e" d="M14 269h136" opacity=".5"/><text class="t" x="26" y="291">Redis</text><text lang="en" class="s" x="26" y="309">answer cache</text><text lang="vi" class="s" x="26" y="309">cache câu trả lời</text><rect class="st" x="354" y="260" width="136" height="60" rx="4"/><path class="e" d="M354 269h136" opacity=".5"/><text class="t" x="366" y="291">PostgreSQL 16</text><text lang="en" class="s" x="366" y="309">articles, clauses</text><text lang="vi" class="s" x="366" y="309">điều, khoản</text><rect class="st" x="524" y="260" width="136" height="60" rx="4"/><path class="e" d="M524 269h136" opacity=".5"/><text class="t" x="536" y="291">Qdrant</text><text lang="en" class="s" x="536" y="309">768-d vectors</text><text lang="vi" class="s" x="536" y="309">vector 768 chiều</text><rect class="x" x="14" y="374" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="409">DOCX upload</text><text lang="vi" class="t" x="26" y="409">Tải lên DOCX</text><rect class="n" x="184" y="374" width="136" height="60" rx="8"/><text lang="en" class="t" x="196" y="402">Legal parser</text><text lang="vi" class="t" x="196" y="402">Tách văn bản</text><text lang="en" class="s" x="196" y="420">articles, clauses</text><text lang="vi" class="s" x="196" y="420">điều, khoản</text><rect class="n" x="354" y="374" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="402">Embed clauses</text><text lang="vi" class="t" x="366" y="402">Nhúng Khoản</text><text lang="en" class="s" x="366" y="420">Vietnamese SBERT</text><text lang="vi" class="s" x="366" y="420">SBERT tiếng Việt</text></svg></div>
+  <figcaption><span lang="en">Amber marks the steps that can reject or redo a result.</span><span lang="vi">Màu hổ phách đánh dấu các bước có thể từ chối hoặc làm lại kết quả.</span></figcaption>
+</figure>
+        </article>
+        <article class="project" id="ocr-v3">
+          <div>
+            <h3><span lang="en">Document OCR</span><span lang="vi">OCR tài liệu</span></h3>
+            <p class="kind"><span lang="en">Digitizing Vietnamese documents</span><span lang="vi">Số hóa tài liệu tiếng Việt</span></p>
+            <dl><dt><span lang="en">Problem</span><span lang="vi">Bài toán</span></dt><dd><span lang="en">Land records, ID cards, and forms arrive as scans and PDFs, so staff have to retype them by hand.</span><span lang="vi">Hồ sơ đất đai, giấy tờ tùy thân và biểu mẫu thường ở dạng ảnh quét hoặc PDF nên nhân viên phải nhập lại thủ công.</span></dd><dt><span lang="en">Solution</span><span lang="vi">Giải pháp</span></dt><dd><span lang="en">One pipeline from upload to validated, exportable fields, with sign-in, roles, and a tracked state for every job.</span><span lang="vi">Một pipeline trọn vẹn từ lúc tải lên đến khi có dữ liệu đã kiểm tra và xuất được, kèm đăng nhập, phân quyền và trạng thái cho từng job.</span></dd></dl>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>Deep learning OCR</li><li>OpenCV</li><li>PostgreSQL</li><li>React</li><li>Docker</li></ul>
+            <p class="inline-links"><a href="projects/ocr-v3.html"><span lang="en">Read the case study</span><span lang="vi">Xem chi tiết dự án</span><span class="vh"> Document OCR</span></a> <span class="muted"><span lang="en">Source code not public</span><span lang="vi">Mã nguồn không công khai</span></span></p>
+          </div>
+          <figure class="diagram">
+  <div class="scroll" tabindex="0" role="group" aria-label="Architecture diagram, scrolls sideways on small screens" data-label-vi="Sơ đồ kiến trúc, cuộn ngang trên màn hình nhỏ"><svg viewBox="0 0 674 342" role="img" aria-label="Document OCR architecture: the React app uploads to FastAPI with authentication and roles, a job is created, the image is preprocessed, read by the OCR model, parsed into fields, and checked by a validation gate before being saved to PostgreSQL or exported." data-label-vi="Kiến trúc OCR tài liệu: ứng dụng React tải tài liệu lên FastAPI có xác thực và phân quyền, hệ thống tạo job, tiền xử lý ảnh, nhận dạng bằng mô hình OCR, bóc tách trường dữ liệu và kiểm tra qua cổng kiểm tra trước khi lưu vào PostgreSQL hoặc xuất kết quả."><path class="e" d="M150 52L184 52"/><path class="ah" d="M184 52l-8 -4.5v9z"/><path class="e" d="M320 52L354 52"/><path class="ah" d="M354 52l-8 -4.5v9z"/><path class="e" d="M422 82L422 111L82 111L82 140"/><path class="ah" d="M82 140l-4.5 -8h9z"/><path class="e" d="M150 170L184 170"/><path class="ah" d="M184 170l-8 -4.5v9z"/><path class="e" d="M320 170L354 170"/><path class="ah" d="M354 170l-8 -4.5v9z"/><path class="e" d="M490 170L524 170"/><path class="ah" d="M524 170l-8 -4.5v9z"/><path class="e" d="M592 200L592 262"/><path class="ah" d="M592 262l-4.5 -8h9z"/><path class="e" d="M548 200L548 231L422 231L422 262"/><path class="ah" d="M422 262l-4.5 -8h9z"/><rect class="n" x="14" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="50">React app</text><text lang="vi" class="t" x="26" y="50">Ứng dụng React</text><text lang="en" class="s" x="26" y="68">upload, review</text><text lang="vi" class="s" x="26" y="68">tải lên, xem lại</text><rect class="n" x="184" y="22" width="136" height="60" rx="8"/><text class="t" x="196" y="50">FastAPI</text><text lang="en" class="s" x="196" y="68">login, roles</text><text lang="vi" class="s" x="196" y="68">đăng nhập, quyền</text><rect class="n" x="354" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="50">Job state</text><text lang="vi" class="t" x="366" y="50">Trạng thái job</text><text lang="en" class="s" x="366" y="68">track each file</text><text lang="vi" class="s" x="366" y="68">theo dõi từng tệp</text><rect class="n" x="14" y="140" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="168">Preprocess</text><text lang="vi" class="t" x="26" y="168">Tiền xử lý</text><text class="s" x="26" y="186">OpenCV</text><rect class="n" x="184" y="140" width="136" height="60" rx="8"/><text lang="en" class="t" x="196" y="168">OCR model</text><text lang="vi" class="t" x="196" y="168">Mô hình OCR</text><text lang="en" class="s" x="196" y="186">Vietnamese text</text><text lang="vi" class="s" x="196" y="186">chữ tiếng Việt</text><rect class="n" x="354" y="140" width="136" height="60" rx="8"/><text lang="en" class="t" x="366" y="168">Field parsing</text><text lang="vi" class="t" x="366" y="168">Bóc tách</text><text lang="en" class="s" x="366" y="186">text to fields</text><text lang="vi" class="s" x="366" y="186">chữ thành trường</text><rect class="g" x="524" y="140" width="136" height="60" rx="8"/><rect class="gt" x="642" y="135" width="10" height="10" transform="rotate(45 647 140)"/><text lang="en" class="t gt" x="536" y="168">Validation gate</text><text lang="vi" class="t gt" x="536" y="168">Cổng kiểm tra</text><text lang="en" class="s" x="536" y="186">check each field</text><text lang="vi" class="s" x="536" y="186">từng trường</text><rect class="st" x="354" y="262" width="136" height="60" rx="4"/><path class="e" d="M354 271h136" opacity=".5"/><text class="t" x="366" y="293">PostgreSQL</text><text lang="en" class="s" x="366" y="311">documents, fields</text><text lang="vi" class="s" x="366" y="311">tài liệu, trường</text><rect class="x" x="524" y="262" width="136" height="60" rx="8"/><text lang="en" class="t" x="536" y="290">Export</text><text lang="vi" class="t" x="536" y="290">Xuất kết quả</text><text lang="en" class="s" x="536" y="308">structured data</text><text lang="vi" class="s" x="536" y="308">dữ liệu cấu trúc</text></svg></div>
+  <figcaption><span lang="en">Component view. The source code is not public.</span><span lang="vi">Sơ đồ thành phần. Mã nguồn không công khai.</span></figcaption>
+</figure>
+        </article>
+        <article class="project" id="face-ai">
+          <div>
+            <h3><span lang="en">FaceID Attendance</span><span lang="vi">Chấm công FaceID</span></h3>
+            <p class="kind"><span lang="en">Face enrollment and one-to-one verification</span><span lang="vi">Đăng ký và xác thực khuôn mặt 1:1</span></p>
+            <dl><dt><span lang="en">Problem</span><span lang="vi">Bài toán</span></dt><dd><span lang="en">Attendance must run on an ordinary CPU server, and one person must not be able to register two accounts.</span><span lang="vi">Chấm công phải chạy được trên máy chủ CPU thông thường, và một người không được đăng ký hai tài khoản.</span></dd><dt><span lang="en">Solution</span><span lang="vi">Giải pháp</span></dt><dd><span lang="en">An ONNX service that captures five head poses from a short video, blocks duplicate faces, and matches vectors in memory.</span><span lang="vi">Dịch vụ ONNX thu năm góc mặt từ một video ngắn, chặn khuôn mặt trùng lặp và so khớp vector trực tiếp trong bộ nhớ.</span></dd></dl>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>ONNX Runtime</li><li>ArcFace</li><li>YuNet</li><li>OpenCV</li><li>NumPy</li><li>SQLAlchemy</li></ul>
+            <p class="inline-links"><a href="projects/faceid-attendance.html"><span lang="en">Read the case study</span><span lang="vi">Xem chi tiết dự án</span><span class="vh"> FaceID Attendance</span></a> <a href="https://github.com/phamtho034ls/FaceId" target="_blank" rel="noopener noreferrer"><span lang="en">Source on GitHub</span><span lang="vi">Mã nguồn trên GitHub</span><span class="vh"> FaceID Attendance</span></a></p>
+          </div>
+          <figure class="diagram">
+  <div class="scroll" tabindex="0" role="group" aria-label="Architecture diagram, scrolls sideways on small screens" data-label-vi="Sơ đồ kiến trúc, cuộn ngang trên màn hình nhỏ"><svg viewBox="0 0 674 452" role="img" aria-label="FaceID service architecture: an attendance client sends a selfie to FastAPI, YuNet detects the face, a quality gate checks size, centering, and sharpness, ArcFace produces a 512-dimension embedding, optional liveness runs, and the vector is matched one to one against an in-memory snapshot. Enrollment video is split into pose buckets and a duplicate gate compares it with everyone before it is stored." data-label-vi="Kiến trúc dịch vụ FaceID: ứng dụng chấm công gửi ảnh tới FastAPI, YuNet phát hiện khuôn mặt, cổng chất lượng kiểm tra kích thước, vị trí và độ nét, ArcFace tạo embedding 512 chiều, liveness tùy chọn, rồi so khớp 1:1 với bản chụp vector trong RAM. Video đăng ký được chia theo góc mặt và qua cổng chống trùng trước khi lưu."><path class="e" d="M150 52L184 52"/><path class="ah" d="M184 52l-8 -4.5v9z"/><path class="e" d="M320 52L354 52"/><path class="ah" d="M354 52l-8 -4.5v9z"/><path class="e" d="M490 52L524 52"/><path class="ah" d="M524 52l-8 -4.5v9z"/><path class="e" d="M592 82L592 136"/><path class="ah" d="M592 136l-4.5 -8h9z"/><path class="e" d="M524 166L490 166"/><path class="ah" d="M490 166l8 -4.5v9z"/><path class="e" d="M354 166L320 166"/><path class="ah" d="M320 166l8 -4.5v9z"/><path class="e" d="M184 166L150 166"/><path class="ah" d="M150 166l8 -4.5v9z"/><path class="e" d="M82 136L82 82"/><path class="ah" d="M82 82l-4.5 8h9z"/><path class="e" d="M252 260L252 196"/><path class="ah" d="M252 196l-4.5 8h9z"/><path class="e" d="M150 404L184 404"/><path class="ah" d="M184 404l-8 -4.5v9z"/><path class="e" d="M320 404L354 404"/><path class="ah" d="M354 404l-8 -4.5v9z"/><path class="e" d="M490 404L524 404"/><path class="ah" d="M524 404l-8 -4.5v9z"/><path class="e" d="M592 374L592 282L320 282"/><path class="ah" d="M320 282l8 -4.5v9z"/><path class="e" d="M320 304L422 304L422 374"/><path class="ah" d="M422 374l-4.5 -8h9z"/><rect class="x" x="14" y="22" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="50">Attendance app</text><text lang="vi" class="t" x="26" y="50">App chấm công</text><text lang="en" class="s" x="26" y="68">external client</text><text lang="vi" class="s" x="26" y="68">hệ thống ngoài</text><rect class="n" x="184" y="22" width="136" height="60" rx="8"/><text class="t" x="196" y="50">FastAPI</text><text class="s" x="196" y="68">thread pool</text><rect class="n" x="354" y="22" width="136" height="60" rx="8"/><text class="t" x="366" y="50">YuNet</text><text lang="en" class="s" x="366" y="68">face, landmarks</text><text lang="vi" class="s" x="366" y="68">mặt, điểm mốc</text><rect class="g" x="524" y="22" width="136" height="60" rx="8"/><rect class="gt" x="642" y="17" width="10" height="10" transform="rotate(45 647 22)"/><text lang="en" class="t gt" x="536" y="50">Quality gate</text><text lang="vi" class="t gt" x="536" y="50">Cổng chất lượng</text><text lang="en" class="s" x="536" y="68">size, focus, center</text><text lang="vi" class="s" x="536" y="68">cỡ, độ nét, vị trí</text><rect class="n" x="524" y="136" width="136" height="60" rx="8"/><text class="t" x="536" y="164">ArcFace INT8</text><text lang="en" class="s" x="536" y="182">ONNX, 512-d</text><text lang="vi" class="s" x="536" y="182">ONNX, 512 chiều</text><rect class="x" x="354" y="136" width="136" height="60" rx="8"/><text class="t" x="366" y="164">MiniFASNet</text><text lang="en" class="s" x="366" y="182">optional liveness</text><text lang="vi" class="s" x="366" y="182">liveness tùy chọn</text><rect class="n" x="184" y="136" width="136" height="60" rx="8"/><text lang="en" class="t" x="196" y="164">1:1 match</text><text lang="vi" class="t" x="196" y="164">So khớp 1:1</text><text lang="en" class="s" x="196" y="182">cosine, mirrored</text><text lang="vi" class="s" x="196" y="182">cosine, ảnh lật</text><rect class="n" x="14" y="136" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="164">Result</text><text lang="vi" class="t" x="26" y="164">Kết quả</text><text lang="en" class="s" x="26" y="182">match, reason</text><text lang="vi" class="s" x="26" y="182">độ khớp, lý do</text><rect class="st" x="184" y="260" width="136" height="60" rx="4"/><path class="e" d="M184 269h136" opacity=".5"/><text lang="en" class="t" x="196" y="291">RAM snapshot</text><text lang="vi" class="t" x="196" y="291">Bản chụp RAM</text><text lang="en" class="s" x="196" y="309">NumPy matrices</text><text lang="vi" class="s" x="196" y="309">ma trận NumPy</text><rect class="x" x="14" y="374" width="136" height="60" rx="8"/><text lang="en" class="t" x="26" y="402">15 s video</text><text lang="vi" class="t" x="26" y="402">Video 15 giây</text><text lang="en" class="s" x="26" y="420">enrollment</text><text lang="vi" class="s" x="26" y="420">đăng ký</text><rect class="n" x="184" y="374" width="136" height="60" rx="8"/><text lang="en" class="t" x="196" y="402">Pose buckets</text><text lang="vi" class="t" x="196" y="402">Nhóm góc mặt</text><text lang="en" class="s" x="196" y="420">five head poses</text><text lang="vi" class="s" x="196" y="420">năm góc mặt</text><rect class="g" x="354" y="374" width="136" height="60" rx="8"/><rect class="gt" x="472" y="369" width="10" height="10" transform="rotate(45 477 374)"/><text lang="en" class="t gt" x="366" y="402">Duplicate gate</text><text lang="vi" class="t gt" x="366" y="402">Chặn trùng lặp</text><text lang="en" class="s" x="366" y="420">one to everyone</text><text lang="vi" class="s" x="366" y="420">so với tất cả</text><rect class="st" x="524" y="374" width="136" height="60" rx="4"/><path class="e" d="M524 383h136" opacity=".5"/><text lang="en" class="t" x="536" y="405">SQL table</text><text lang="vi" class="t" x="536" y="405">Bảng SQL</text><text class="s" x="536" y="423">face_embeddings</text></svg></div>
+  <figcaption><span lang="en">Top: check-in. Bottom: enrollment.</span><span lang="vi">Trên: chấm công. Dưới: đăng ký khuôn mặt.</span></figcaption>
+</figure>
+        </article>
+        <div class="more"><h3><span lang="en">Other projects and public code</span><span lang="vi">Dự án và mã nguồn công khai khác</span></h3>
+          <ul class="list">
+            <li id="people-counting"><h4><a href="projects/people-counting.html"><span lang="en">People Counting</span><span lang="vi">Đếm người</span></a></h4><p lang="en">Counts people in live and recorded video. A phone streams video over WebSocket, and detection weights can be switched at runtime. The source code is not public.</p>
+<p lang="vi">Đếm người trong video trực tiếp và ghi sẵn. Điện thoại truyền hình ảnh qua WebSocket và có thể đổi trọng số mô hình khi đang chạy. Mã nguồn không công khai.</p></li>
+            <li><h4><a href="https://github.com/phamtho034ls/OCR_QC" target="_blank" rel="noopener noreferrer">OCR_QC</a></h4><p lang="en">Reads Vietnamese ID cards: quality check, perspective correction, a vision-language model with a PaddleOCR fallback, then field validation. Built with FastAPI, React, and TypeScript.</p>
+<p lang="vi">Đọc căn cước công dân: kiểm tra chất lượng ảnh, chỉnh phối cảnh, mô hình thị giác - ngôn ngữ với PaddleOCR dự phòng, rồi kiểm tra từng trường. Xây dựng bằng FastAPI, React và TypeScript.</p></li>
+            <li><h4><a href="https://github.com/phamtho034ls/OCR_CCCD" target="_blank" rel="noopener noreferrer">OCR_CCCD</a></h4><p lang="en">Offline OCR built on DeepSeek-OCR behind a common engine interface, so the model can be swapped through configuration.</p>
+<p lang="vi">OCR chạy offline với DeepSeek-OCR, đặt sau một giao diện engine chung nên có thể đổi mô hình qua cấu hình.</p></li>
+            <li><h4><a href="https://github.com/phamtho034ls/ChatBotJPN" target="_blank" rel="noopener noreferrer">Japanese Study RAG Chatbot</a></h4><p lang="en">Answers questions about Japanese study materials in PDF and DOCX, using OCR, sentence embeddings, and FAISS or ChromaDB.</p>
+<p lang="vi">Hỏi đáp trên tài liệu học tiếng Nhật dạng PDF và DOCX, dùng OCR, sentence embedding và FAISS hoặc ChromaDB.</p></li>
+            <li><h4><a href="https://github.com/phamtho034ls/Back_end_TopZoneShop" target="_blank" rel="noopener noreferrer">TopZone Shop API</a></h4><p lang="en">An earlier Spring Boot 3 backend for an online shop, with JPA, MySQL, and JWT authentication.</p>
+<p lang="vi">Backend Spring Boot 3 giai đoạn đầu cho cửa hàng trực tuyến, dùng JPA, MySQL và xác thực JWT.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    <section class="experience" id="experience"><div class="container"><div class="experience-head reveal"><h2 data-i18n="exp_title">Kinh nghiệm</h2><p data-i18n="exp_subtitle">Xây dựng và tích hợp hệ thống AI cho các bài toán thực tế.</p></div><div class="timeline-row reveal"><time data-i18n="exp1_time">Hiện tại</time><div><h3 data-i18n="exp1_title">AI Engineer · VDCD Ninh Bình</h3><p data-i18n="exp1_meta">RAG/LLM · OCR/Document AI · Computer Vision</p><ul><li data-i18n="exp1_b1">Thiết kế pipeline AI end-to-end: từ dữ liệu đầu vào đến API và giao diện.</li><li data-i18n="exp1_b2">Xây dựng và tối ưu hệ thống RAG: hybrid retrieval, vector database, reranking, answer validation.</li><li data-i18n="exp1_b3">Phát triển pipeline OCR/Document AI cho tài liệu tiếng Việt có cấu trúc.</li><li data-i18n="exp1_b4">Xây dựng thành phần Computer Vision cho nhận diện và xác thực khuôn mặt.</li><li data-i18n="exp1_b5">Kiểm thử API, profiling hiệu năng, phân tích lỗi và tối ưu latency.</li></ul></div></div><div class="timeline-row reveal"><time data-i18n="exp2_time">2025 — Hiện tại</time><div><h3 data-i18n="exp2_title">Instructor · MindX Technology School</h3><p data-i18n="exp2_sub">Giảng dạy lập trình qua bài học và project thực hành.</p><ul><li data-i18n="exp2_b1">Hướng dẫn React, Python, Scratch và phát triển ứng dụng.</li><li data-i18n="exp2_b2">Hỗ trợ học viên xây dựng project, debug và review code.</li><li data-i18n="exp2_b3">Hướng dẫn tư duy giải quyết vấn đề và phản hồi tiến độ học viên.</li></ul></div></div></div></section>
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head"><h2><span lang="en">Experience</span><span lang="vi">Kinh nghiệm</span></h2></div>
+        <div class="role-row"><p class="when"><span lang="en">From Dec 2026</span><span lang="vi">Từ 12/2026</span></p><div><h3><span lang="en">Fullstack AI Engineer, JVB Viet Nam, Ninh Binh branch</span><span lang="vi">Fullstack AI Engineer, JVB Việt Nam, chi nhánh Ninh Bình</span></h3></div></div>
+        <div class="role-row"><p class="when"><span lang="en">Apr 2026 – Present</span><span lang="vi">04/2026 – nay</span></p><div><h3><span lang="en">Instructor, Gen AI Technology Academy / Army Technology</span><span lang="vi">Instructor, Học viện Công nghệ Gen AI / Army Technology</span></h3>
+          <ul class="bullets">
+  <li><span lang="en">Teach school students technology skills such as robotics and programming.</span><span lang="vi">Giảng dạy các kỹ năng công nghệ cho học sinh như Robotics và lập trình.</span></li>
+</ul></div></div>
+        <div class="role-row"><p class="when"><span lang="en">Mar 2026 – Nov 2026</span><span lang="vi">03/2026 – 11/2026</span></p><div><h3><span lang="en">AI Engineer, VDCD Ninh Binh</span><span lang="vi">AI Engineer, VDCD Ninh Bình</span></h3>
+          <ul class="bullets">
+  <li><span lang="en">Designed end-to-end AI pipelines, from input data to APIs and interfaces.</span><span lang="vi">Thiết kế pipeline AI trọn vẹn, từ dữ liệu đầu vào đến API và giao diện.</span></li>
+  <li><span lang="en">Built and optimized RAG systems: hybrid retrieval, vector databases, reranking, and answer validation.</span><span lang="vi">Xây dựng và tối ưu hệ thống RAG: truy xuất lai, cơ sở dữ liệu vector, xếp hạng lại và kiểm chứng câu trả lời.</span></li>
+  <li><span lang="en">Developed OCR and Document AI pipelines for structured Vietnamese documents.</span><span lang="vi">Phát triển pipeline OCR và Document AI cho tài liệu tiếng Việt có cấu trúc.</span></li>
+  <li><span lang="en">Built computer vision components for face recognition and verification.</span><span lang="vi">Xây dựng các thành phần thị giác máy tính để nhận diện và xác thực khuôn mặt.</span></li>
+  <li><span lang="en">Tested APIs, profiled performance, diagnosed errors, and reduced latency.</span><span lang="vi">Kiểm thử API, đo hiệu năng, phân tích lỗi và giảm độ trễ.</span></li>
+</ul></div></div>
+        <div class="role-row"><p class="when"><span lang="en">2025 – Mar 2026</span><span lang="vi">2025 – 03/2026</span></p><div><h3>Instructor, MindX Technology School</h3>
+          <ul class="bullets">
+  <li><span lang="en">Taught React, Python, and Scratch through lessons and hands-on projects.</span><span lang="vi">Giảng dạy React, Python, Scratch qua bài học và dự án thực hành.</span></li>
+  <li><span lang="en">Guided students in building projects, debugging, and reviewing code.</span><span lang="vi">Hỗ trợ học viên xây dựng dự án, gỡ lỗi và review code.</span></li>
+  <li><span lang="en">Coached students in problem-solving and gave feedback on their progress.</span><span lang="vi">Hướng dẫn tư duy giải quyết vấn đề và phản hồi về tiến độ của học viên.</span></li>
+</ul></div></div>
+      </div>
+    </section>
 
-    <section class="skills" id="skills"><div class="container skills-layout"><h2 class="reveal" data-i18n="skills_title">Năng lực<br>kỹ thuật</h2><div class="skills-copy reveal"><p><strong>01 — AI, RAG &amp; LLM Systems.</strong> Retrieval-Augmented Generation · AI Agents · Hybrid Retrieval · Semantic Search · Full-text Search · RRF · Reranking · Query Rewriting · Query Routing · Prompt Engineering · Answer Validation.</p><p><strong>02 — OCR, Document AI &amp; Computer Vision.</strong> OCR Pipelines · Document Processing · Image Preprocessing · Structured Extraction · OpenCV · Face Detection · Face Recognition · Face Verification · Liveness Detection · ONNX Runtime.</p><p><strong>03 — Backend &amp; AI Services.</strong> Python · FastAPI · Pydantic · SQLAlchemy · REST API · Async Python · API Integration.</p><p><strong>04 — Data &amp; Retrieval Infrastructure.</strong> PostgreSQL · Qdrant · Redis · FAISS · ChromaDB · Vector Search · Caching.</p><p><strong>05 — Frontend &amp; Engineering.</strong> React · Vite · TypeScript · Docker · Linux · Nginx · Git.</p></div></div></section>
+    <section class="section tint" id="philosophy">
+      <div class="container two">
+        <h2><span lang="en">How I approach engineering</span><span lang="vi">Nguyên tắc kỹ&nbsp;thuật của tôi</span></h2>
+        <div class="principles">
+            <div><h3><span lang="en">Build reliable systems</span><span lang="vi">Xây dựng hệ thống đáng tin cậy</span></h3><p><span lang="en">My pipelines include steps that can say no. The copilot regenerates an incomplete answer, and the face service returns a conflict error instead of creating a second account.</span><span lang="vi">Pipeline của tôi có những bước được quyền từ chối. Copilot sinh lại câu trả lời còn thiếu nội dung, dịch vụ khuôn mặt trả về lỗi xung đột thay vì tạo tài khoản thứ hai.</span></p></div>
+            <div><h3><span lang="en">Ground AI in real data</span><span lang="vi">Xây dựng AI trên dữ liệu thật</span></h3><p><span lang="en">Legal text is stored as chapters, articles, and clauses before it is embedded, so every citation points to content that exists.</span><span lang="vi">Văn bản pháp luật được lưu theo chương, điều, khoản trước khi tạo embedding, nên mỗi trích dẫn đều trỏ tới nội dung có thật.</span></p></div>
+            <div><h3><span lang="en">Design for scale</span><span lang="vi">Thiết kế để mở rộng</span></h3><p><span lang="en">Inference runs in a thread pool, and matching reads an immutable snapshot, so enrolling one person does not block everyone else.</span><span lang="vi">Suy luận chạy trong thread pool, còn so khớp đọc từ bản chụp bất biến, nên việc đăng ký một người không chặn những người khác.</span></p></div>
+            <div><h3><span lang="en">Keep models replaceable</span><span lang="vi">Giữ mô hình dễ thay thế</span></h3><p><span lang="en">OCR engines sit behind one interface, rerankers have a fallback, and detection weights are selected at runtime.</span><span lang="vi">Các OCR engine nằm sau một giao diện chung, reranker có phương án dự phòng, trọng số mô hình phát hiện được chọn khi chạy.</span></p></div>
+            <div><h3><span lang="en">Measure before optimizing</span><span lang="vi">Đo trước khi tối ưu</span></h3><p><span lang="en">The repositories include retrieval and intent evaluation, CPU benchmarks, and concurrency tests next to the code they check.</span><span lang="vi">Các repo có sẵn phần đánh giá truy xuất và nhận diện ý định, benchmark CPU và kiểm thử đồng thời, đặt ngay cạnh mã nguồn được kiểm tra.</span></p></div>
+        </div>
+      </div>
+    </section>
 
-    <section class="education" id="education"><div class="container"><h2 class="reveal" data-i18n="edu_title">Học vấn</h2><div class="edu-row reveal"><div><h3 data-i18n="edu_deg">Cử nhân Trí tuệ nhân tạo</h3><p data-i18n="edu_school">Đại học Thăng Long · Hà Nội</p></div></div><div class="certifications reveal" id="certifications"><h3 data-i18n="cert_title">Chứng chỉ</h3><ul class="cert-list"><li><strong>Data Science</strong><span>Cole · 2025</span></li><li><strong>AI</strong><span>Cole · 2025</span></li><li><strong>LLMOps</strong><span>Cole · 2026</span></li></ul></div></div></section>
+    <section class="section" id="education">
+      <div class="container edu">
+        <h2><span lang="en">Education and certificates</span><span lang="vi">Học vấn và chứng chỉ</span></h2>
+        <div><h3><span lang="en">Bachelor's degree in Artificial Intelligence</span><span lang="vi">Cử nhân Trí tuệ nhân tạo</span></h3><p class="muted"><span lang="en">Thang Long University, Hanoi</span><span lang="vi">Đại học Thăng Long, Hà Nội</span></p></div>
+        <div id="certifications"><h3><span lang="en">Certificates</span><span lang="vi">Chứng chỉ</span></h3><ul class="cert-list"><li><b>Data Science</b><span>Cole, 2025</span></li><li><b>AI</b><span>Cole, 2025</span></li><li><b>LLMOps</b><span>Cole, 2026</span></li></ul></div>
+      </div>
+    </section>
 
-    <section class="contact" id="contact"><div class="container contact-inner"><div class="reveal"><h2 data-i18n="contact_title">Cùng xây dựng những sản phẩm AI có giá trị thực tế</h2><p class="contact-detail" data-i18n="contact_detail">Tôi đang tìm kiếm cơ hội AI Engineer / Applied AI Engineer — đặc biệt các dự án liên quan đến RAG, LLM, AI Agents, Document AI, OCR hoặc Computer Vision.</p><div class="email-row"><a class="email" href="mailto:phamtho034ls@gmail.com">phamtho034ls@gmail.com</a><button class="copy-button" type="button" data-copy-email aria-label="Sao chép địa chỉ email" data-i18n="copy_btn">Sao chép</button></div><div class="social-links"><a href="https://github.com/phamtho034ls" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/th%E1%BB%8D-ph%E1%BA%A1m-ng%E1%BB%8Dc-2921b2319/" target="_blank" rel="noopener noreferrer">LinkedIn · Thọ Phạm Ngọc ↗</a></div><p class="contact-detail" data-i18n="location">Ninh Bình, Việt Nam</p></div><span class="contact-mark" aria-hidden="true">§</span></div></section>
+    <section class="section contact" id="contact">
+      <div class="container">
+        <h2><span lang="en">Need an AI system you can trust?</span><span lang="vi">Bạn cần một hệ thống AI đáng tin cậy?</span></h2>
+        <p lang="en" class="lede">I am happy to exchange ideas and collaborate on projects, especially those involving RAG, AI agents, Document AI, or computer vision.</p>
+<p lang="vi" class="lede">Tôi sẵn sàng trao đổi và hợp tác dự án, đặc biệt về RAG, AI agent, Document AI hoặc thị giác máy tính.</p>
+        <div class="email-row"><a class="email" href="mailto:phamtho034ls@gmail.com">phamtho034ls@gmail.com</a><button class="button quiet" type="button" data-copy-email="phamtho034ls@gmail.com"><span lang="en">Copy email</span><span lang="vi">Sao chép email</span></button><span role="status" data-copy-status></span></div>
+        <p class="inline-links"><a href="https://github.com/phamtho034ls" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/tho-pham-b566552b6/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <span><span lang="en">Ninh Binh, Viet Nam</span><span lang="vi">Ninh Bình, Việt Nam</span></span></p>
+      </div>
+    </section>
   </main>
-  <footer class="footer"><div class="container"><p>© 2026 Phạm Ngọc Thọ</p><p data-i18n="footer_role">AI Engineer · Ninh Bình, Việt Nam</p></div></footer>
-  <script>
-    const I18N = {
-      vi: {
-        page_title: "Phạm Ngọc Thọ — AI Engineer",
-        page_desc: "Portfolio của Phạm Ngọc Thọ — AI Engineer tập trung vào RAG/LLM, AI Agents, OCR/Document AI và Computer Vision.",
-        skip_link: "Bỏ qua điều hướng",
-        nav_about: "Giới thiệu",
-        nav_skills: "Kỹ năng",
-        nav_projects: "Dự án",
-        nav_experience: "Kinh nghiệm",
-        nav_education: "Học vấn",
-        nav_contact: "Liên hệ",
-        hero_lead: "Xây dựng hệ thống AI từ dữ liệu thô đến sản phẩm vận hành được — đúng ngữ cảnh, đủ nhanh, có thể kiểm tra.",
-        hero_desc: "Tôi là AI Engineer tại VDCD Ninh Bình, tập trung xây dựng hệ thống AI end-to-end: RAG/LLM, AI Agents, OCR/Document AI và Computer Vision. Quan tâm đến toàn bộ hệ thống — retrieval quality, latency, validation, bảo mật — không chỉ chất lượng model.",
-        hero_btn_projects: 'Xem dự án <span aria-hidden="true">↓</span>',
-        hero_btn_contact: "Liên hệ →",
-        hero_caption: "Từ dữ liệu đầu vào đến thông tin có thể sử dụng",
-        svg_title: "Minh hoạ hệ thống AI khai thác tri thức từ văn bản",
-        svg_desc: "Văn bản được xử lý thành thông tin có cấu trúc và câu trả lời có căn cứ.",
-        svg_txt_raw: "VĂN BẢN &amp; DỮ LIỆU",
-        svg_txt_grounded: "THÔNG TIN CÓ CĂN CỨ",
-        projects_title: 'Dự án AI<br><em>tiêu biểu.</em>',
-        projects_subtitle: "Một số hệ thống AI tôi đã trực tiếp xây dựng và phát triển, từ RAG/LLM đến Document AI và Computer Vision.",
-        proj1_title: "Government AI Copilot — Trợ lý tra cứu pháp luật",
-        proj1_desc1: "Hệ thống RAG tra cứu văn bản pháp luật Việt Nam — tìm đúng văn bản, đúng điều khoản, trả lời có căn cứ rõ ràng.",
-        proj1_desc2: "Pipeline kết hợp semantic search + full-text search, hợp nhất bằng RRF và reranking, xử lý truy vấn với query rewriting và routing. Quản lý hội thoại đa lượt, cache và validation để giảm thiểu hallucination.",
-        proj1_tech: "<strong>Công nghệ:</strong> Python · FastAPI · PostgreSQL · Qdrant · Redis · React · Sentence Transformers · OpenAI API",
-        proj1_caps: "<strong>Kỹ thuật:</strong> Hybrid Retrieval · RRF · Reranking · Query Rewriting · Query Routing · AI Agent · Answer Validation · Legal Citation",
-        proj1_mockup_label: "Mô phỏng luồng tra cứu và trích dẫn",
-        proj1_tab1: "Văn bản liên quan",
-        proj1_tab4: "Điều khoản truy xuất",
-        proj1_chat_q: "Tra cứu nội dung văn bản",
-        proj1_chat_a: "Câu trả lời dựa trên các đoạn văn bản đã được truy xuất và kiểm tra.",
-        proj1_chat_cite: "§ Trích dẫn văn bản liên quan",
-        proj_details: "Chi tiết",
-        proj2_title: "OCR_V3 — Vietnamese Document Intelligence",
-        proj2_desc1: "Hệ thống OCR và Document Intelligence số hóa tài liệu tiếng Việt: CCCD, hồ sơ nhà đất, PDF và các biểu mẫu cần trích xuất dữ liệu có cấu trúc.",
-        proj2_desc2: "Pipeline đầy đủ từ upload → image preprocessing → OCR → parsing → validation → export kết quả. Tích hợp authentication, phân quyền và quản lý trạng thái job xử lý.",
-        proj2_tech: "<strong>Công nghệ:</strong> Python · FastAPI · PostgreSQL · React · OpenCV · Docker",
-        proj2_caps: "<strong>Kỹ thuật:</strong> Vietnamese OCR · CCCD Processing · PDF Processing · Structured Extraction · Data Validation · Job Management · Authentication · Export Pipeline",
-        proj2_mockup_label: "Mô phỏng nhận diện và trích xuất dữ liệu",
-        proj2_mockup_t1: "TÀI LIỆU TIẾNG VIỆT",
-        proj2_mockup_t2: "DỮ LIỆU CÓ CẤU TRÚC",
-        proj3_title: "Face AI — Face Enrollment &amp; Verification",
-        proj3_desc1: "Microservice nhận diện và xác thực khuôn mặt cho luồng đăng ký người dùng và chấm công.",
-        proj3_desc2: "Hỗ trợ enrollment qua video đa góc, face detection + alignment + embedding, xác thực 1:1, liveness detection và chống trùng khuôn mặt. Tối ưu inference trên CPU, sẵn sàng tích hợp với hệ thống HRM.",
-        proj3_tech: "<strong>Công nghệ:</strong> Python · FastAPI · OpenCV · ONNX Runtime · YuNet · ArcFace · MiniFASNet",
-        proj3_caps: "<strong>Kỹ thuật:</strong> Video Enrollment · Face Detection · Face Alignment · Face Embedding · 1:1 Verification · Liveness Detection · Anti-Duplicate · RAM Vector Cache · CPU Inference",
-        proj3_mockup_label: "Mô phỏng luồng enrollment và xác thực",
-        other_projects_title: "Dự án khác",
-        other_proj_desc: "Chatbot RAG tra cứu tài liệu học tiếng Nhật (PDF/DOCX). Tự động ingest tài liệu, tạo embedding và semantic retrieval để tìm đúng đoạn liên quan trước khi sinh câu trả lời.",
-        other_proj_tech: "<strong>Công nghệ:</strong> Python · Sentence Transformers · FAISS · ChromaDB · PyMuPDF · Tesseract OCR · Streamlit",
-        other_proj_caps: "<strong>Kỹ thuật:</strong> PDF/DOCX Ingestion · OCR · Semantic Search · Vector Retrieval · Japanese Document QA",
-        about_title: 'Xây dựng AI để<br><em>giải quyết bài toán thực tế.</em>',
-        about_p1: "Tôi biến mô hình AI thành hệ thống vận hành được — từ dữ liệu, embeddings, retrieval đến API, database và giao diện. Không dừng ở thử nghiệm mô hình, tôi quan tâm đến retrieval quality, latency, caching, validation, security và khả năng vận hành của toàn hệ thống.",
-        about_p2: "Các dự án tập trung vào Retrieval-Augmented Generation, AI Agents, OCR/Document AI và Computer Vision.",
-        about_note: "Đúng dữ liệu. Đúng ngữ cảnh. Có thể vận hành.",
-        exp_title: "Kinh nghiệm",
-        exp_subtitle: "Xây dựng và tích hợp hệ thống AI cho các bài toán thực tế.",
-        exp1_time: "Hiện tại",
-        exp1_title: "AI Engineer · VDCD Ninh Bình",
-        exp1_meta: "RAG/LLM · OCR/Document AI · Computer Vision",
-        exp1_b1: "Thiết kế pipeline AI end-to-end: từ dữ liệu đầu vào đến API và giao diện.",
-        exp1_b2: "Xây dựng và tối ưu hệ thống RAG: hybrid retrieval, vector database, reranking, answer validation.",
-        exp1_b3: "Phát triển pipeline OCR/Document AI cho tài liệu tiếng Việt có cấu trúc.",
-        exp1_b4: "Xây dựng thành phần Computer Vision cho nhận diện và xác thực khuôn mặt.",
-        exp1_b5: "Kiểm thử API, profiling hiệu năng, phân tích lỗi và tối ưu latency.",
-        exp2_time: "2025 — Hiện tại",
-        exp2_title: "Instructor · MindX Technology School",
-        exp2_sub: "Giảng dạy lập trình qua bài học và project thực hành.",
-        exp2_b1: "Hướng dẫn React, Python, Scratch và phát triển ứng dụng.",
-        exp2_b2: "Hỗ trợ học viên xây dựng project, debug và review code.",
-        exp2_b3: "Hướng dẫn tư duy giải quyết vấn đề và phản hồi tiến độ học viên.",
-        skills_title: 'Năng lực<br>kỹ thuật',
-        edu_title: "Học vấn",
-        edu_deg: "Cử nhân Trí tuệ nhân tạo",
-        edu_school: "Đại học Thăng Long · Hà Nội",
-        cert_title: "Chứng chỉ",
-        contact_title: "Cùng xây dựng những sản phẩm AI có giá trị thực tế",
-        contact_detail: "Tôi đang tìm kiếm cơ hội AI Engineer / Applied AI Engineer — đặc biệt các dự án liên quan đến RAG, LLM, AI Agents, Document AI, OCR hoặc Computer Vision.",
-        copy_btn: "Sao chép",
-        location: "Ninh Bình, Việt Nam",
-        footer_role: "AI Engineer · Ninh Bình, Việt Nam"
-      },
-      en: {
-        page_title: "Pham Ngoc Tho — AI Engineer",
-        page_desc: "Portfolio of Pham Ngoc Tho — AI Engineer focused on RAG/LLM, AI Agents, OCR/Document AI, and Computer Vision.",
-        skip_link: "Skip to main content",
-        nav_about: "About",
-        nav_skills: "Skills",
-        nav_projects: "Projects",
-        nav_experience: "Experience",
-        nav_education: "Education",
-        nav_contact: "Contact",
-        hero_lead: "Building production-ready AI systems from raw data — contextual, low-latency, and verifiable.",
-        hero_desc: "I am an AI Engineer at VDCD Ninh Binh, specializing in end-to-end AI systems: RAG/LLM, AI Agents, OCR/Document AI, and Computer Vision. Focused on full-system engineering — retrieval quality, latency, caching, validation, security — beyond standalone models.",
-        hero_btn_projects: 'View projects <span aria-hidden="true">↓</span>',
-        hero_btn_contact: "Contact →",
-        hero_caption: "From raw inputs to actionable intelligence",
-        svg_title: "Illustration of knowledge extraction AI system",
-        svg_desc: "Documents processed into structured data and grounded answers.",
-        svg_txt_raw: "RAW DATA &amp; TEXT",
-        svg_txt_grounded: "GROUNDED INTELLIGENCE",
-        projects_title: 'Featured AI<br><em>projects.</em>',
-        projects_subtitle: "Production AI systems I have engineered, ranging from RAG/LLM to Document AI and Computer Vision.",
-        proj1_title: "Government AI Copilot — Legal Research Assistant",
-        proj1_desc1: "RAG system for Vietnamese legal research — retrieving precise documents and clauses with grounded, verifiable answers.",
-        proj1_desc2: "Hybrid retrieval pipeline combining semantic and full-text search via RRF and reranking, with query rewriting and routing. Manages multi-turn conversations, caching, and validation to minimize hallucinations.",
-        proj1_tech: "<strong>Tech Stack:</strong> Python · FastAPI · PostgreSQL · Qdrant · Redis · React · Sentence Transformers · OpenAI API",
-        proj1_caps: "<strong>Capabilities:</strong> Hybrid Retrieval · RRF · Reranking · Query Rewriting · Query Routing · AI Agent · Answer Validation · Legal Citation",
-        proj1_mockup_label: "Simulated retrieval &amp; citation flow",
-        proj1_tab1: "Related documents",
-        proj1_tab4: "Retrieved clauses",
-        proj1_chat_q: "Query document contents",
-        proj1_chat_a: "Answer grounded in retrieved and verified legal passages.",
-        proj1_chat_cite: "§ Related legal citation",
-        proj_details: "Details",
-        proj2_title: "OCR_V3 — Vietnamese Document Intelligence",
-        proj2_desc1: "OCR and Document Intelligence system digitizing Vietnamese documents: National ID (CCCD), land records, PDFs, and structured forms.",
-        proj2_desc2: "Full-cycle pipeline covering upload → image preprocessing → OCR → parsing → validation → export. Features authentication, RBAC, and async job state management.",
-        proj2_tech: "<strong>Tech Stack:</strong> Python · FastAPI · PostgreSQL · React · OpenCV · Docker",
-        proj2_caps: "<strong>Capabilities:</strong> Vietnamese OCR · CCCD Processing · PDF Processing · Structured Extraction · Data Validation · Job Management · Authentication · Export Pipeline",
-        proj2_mockup_label: "Simulated recognition &amp; data extraction",
-        proj2_mockup_t1: "VIETNAMESE DOCUMENT",
-        proj2_mockup_t2: "STRUCTURED DATA",
-        proj3_title: "Face AI — Face Enrollment &amp; Verification",
-        proj3_desc1: "Biometric face recognition and verification microservice powering user enrollment and attendance tracking.",
-        proj3_desc2: "Supports multi-angle video enrollment, face detection + alignment + embedding, 1:1 verification, liveness detection, and anti-duplicate checks. Optimized for CPU inference, integrated with HRM systems.",
-        proj3_tech: "<strong>Tech Stack:</strong> Python · FastAPI · OpenCV · ONNX Runtime · YuNet · ArcFace · MiniFASNet",
-        proj3_caps: "<strong>Capabilities:</strong> Video Enrollment · Face Detection · Face Alignment · Face Embedding · 1:1 Verification · Liveness Detection · Anti-Duplicate · RAM Vector Cache · CPU Inference",
-        proj3_mockup_label: "Simulated enrollment &amp; verification flow",
-        other_projects_title: "Other Projects",
-        other_proj_desc: "RAG chatbot for Japanese learning materials (PDF/DOCX). Automates document ingestion, embeddings, and semantic retrieval to find relevant passages before generating responses.",
-        other_proj_tech: "<strong>Tech Stack:</strong> Python · Sentence Transformers · FAISS · ChromaDB · PyMuPDF · Tesseract OCR · Streamlit",
-        other_proj_caps: "<strong>Capabilities:</strong> PDF/DOCX Ingestion · OCR · Semantic Search · Vector Retrieval · Japanese Document QA",
-        about_title: 'Engineering AI to<br><em>solve real-world problems.</em>',
-        about_p1: "I turn AI models into production-grade systems — spanning data pipelines, embeddings, retrieval, APIs, databases, and UI. Beyond model experimentation, I focus on retrieval quality, latency, caching, validation, security, and operational reliability across the entire system.",
-        about_p2: "Recent projects focus on Retrieval-Augmented Generation, AI Agents, OCR/Document AI, and Computer Vision.",
-        about_note: "Right data. Right context. Production ready.",
-        exp_title: "Experience",
-        exp_subtitle: "Engineering and integrating AI solutions for real-world impact.",
-        exp1_time: "Present",
-        exp1_title: "AI Engineer · VDCD Ninh Binh",
-        exp1_meta: "RAG/LLM · OCR/Document AI · Computer Vision",
-        exp1_b1: "Architected end-to-end AI pipelines: from raw data ingestion to APIs and user interfaces.",
-        exp1_b2: "Built and optimized RAG systems: hybrid retrieval, vector databases, reranking, and answer validation.",
-        exp1_b3: "Developed OCR/Document AI pipelines for structured Vietnamese documents.",
-        exp1_b4: "Built Computer Vision modules for biometric face detection and verification.",
-        exp1_b5: "Tested APIs, profiled performance, diagnosed errors, and optimized latency.",
-        exp2_time: "2025 — Present",
-        exp2_title: "Instructor · MindX Technology School",
-        exp2_sub: "Teaching programming through practical lessons and hands-on projects.",
-        exp2_b1: "Instructed React, Python, Scratch, and software development fundamentals.",
-        exp2_b2: "Mentored students through project development, debugging, and code reviews.",
-        exp2_b3: "Fostered problem-solving mindsets and provided structured learning feedback.",
-        skills_title: 'Technical<br>Skills',
-        edu_title: "Education",
-        edu_deg: "Bachelor of Science in Artificial Intelligence",
-        edu_school: "Thang Long University · Hanoi",
-        cert_title: "Certifications",
-        contact_title: "Let's build impactful, real-world AI products together",
-        contact_detail: "Looking for AI Engineer / Applied AI Engineer opportunities — especially in RAG, LLM, AI Agents, Document AI, OCR, or Computer Vision.",
-        copy_btn: "Copy",
-        location: "Ninh Binh, Vietnam",
-        footer_role: "AI Engineer · Ninh Binh, Vietnam"
-      }
-    };
-
-    let currentLang = 'vi';
-
-    function applyLang(lang, persist = false) {
-      currentLang = lang;
-      if (persist) {
-        try { localStorage.setItem('portfolio_lang', lang); } catch (e) {}
-      }
-      document.documentElement.lang = lang;
-      
-      const langText = document.querySelector('.lang-toggle .lang-text');
-      if (langText) langText.textContent = lang === 'vi' ? 'EN' : 'VI';
-      
-      const langBtn = document.querySelector('.lang-toggle');
-      if (langBtn) {
-        const next = lang === 'vi' ? 'Switch to English' : 'Chuyển sang tiếng Việt';
-        langBtn.setAttribute('aria-label', next);
-        langBtn.setAttribute('title', next);
-      }
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[lang] && I18N[lang][key] !== undefined) {
-          el.innerHTML = I18N[lang][key];
-        }
-      });
-
-      if (I18N[lang] && I18N[lang].page_title) document.title = I18N[lang].page_title;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc && I18N[lang] && I18N[lang].page_desc) {
-        metaDesc.setAttribute('content', I18N[lang].page_desc);
-      }
-    }
-
-    let detectedLang = 'vi';
-    try {
-      const saved = localStorage.getItem('portfolio_lang');
-      if (saved === 'en' || saved === 'vi') {
-        detectedLang = saved;
-      } else {
-        const pref = (navigator.language || navigator.userLanguage || '').toLowerCase();
-        if (pref.startsWith('en')) {
-          detectedLang = 'en';
-        }
-      }
-    } catch (e) {}
-
-    if (detectedLang === 'en') {
-      applyLang('en', false);
-    }
-
-    document.querySelector('.lang-toggle')?.addEventListener('click', () => {
-      applyLang(currentLang === 'vi' ? 'en' : 'vi', true);
-    });
-
-    const menuButton=document.querySelector('.nav-toggle');
-    const menu=document.querySelector('#nav-menu');
-    menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?(currentLang==='en'?'Close menu':'Đóng menu'):(currentLang==='en'?'Open menu':'Mở menu'));menu.classList.toggle('open',open)});
-    menu.addEventListener('click',event=>{if(event.target.closest('a')){menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label',currentLang==='en'?'Open menu':'Mở menu')}});
-    
-    document.querySelector('[data-copy-email]').addEventListener('click',async event=>{
-      const button=event.currentTarget;
-      const isEn = currentLang === 'en';
-      try{
-        await navigator.clipboard.writeText('phamtho034ls@gmail.com');
-        button.textContent=isEn ? 'Copied' : 'Đã sao chép';
-      }catch{
-        window.location.href='mailto:phamtho034ls@gmail.com';
-        button.textContent=isEn ? 'Open mail app' : 'Mở ứng dụng email';
-      }
-      setTimeout(()=>button.textContent=isEn ? 'Copy' : 'Sao chép',2200);
-    });
-
-    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
-      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});
-      document.querySelectorAll('.reveal').forEach(element=>observer.observe(element));
-    }else{
-      document.querySelectorAll('.reveal').forEach(element=>element.classList.add('is-visible'));
-    }
-  </script>
+  <footer class="footer"><div class="container"><p>© 2026 <span lang="en">Pham Ngoc Tho</span><span lang="vi">Phạm Ngọc Thọ</span></p><p><span lang="en">Fullstack AI Engineer, Ninh Binh, Viet Nam</span><span lang="vi">Fullstack AI Engineer, Ninh Bình, Việt Nam</span></p></div></footer>
 </body>
 </html>
